@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>منصة فريق P.V</title>
+<meta name="claude:search" content="منصة تعليمية لفريق مشروع نظام المراقبة الذكي P.V. تشرح كيف يعمل النظام كخط مترو من الكاميرا إلى المناوب، وتوزع الأدوار على خمسة أعضاء، وفيها صفحة لكل عضو مع أسئلة مناقشة بالإنجليزية والعربية وإجابات مخفية. تصميم هادئ فاتح بخط عربي واضح.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and clear for a student team
+   IDEA a metro map of the system: the frame travels station to station, each line colour = one member
+   PICTURE the metro line itself, clickable, with the selected station explained beside it
+   COLOUR white ground, deep teal ink, five member colours used as line colours only
+   TYPE IBM Plex Sans Arabic for everything, IBM Plex Sans for English lines
+   LAYOUT top nav; first screen = map + station panel side by side; phone = map then panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1416);--soft:light-dark(#f2f6f5,#172024);--line:light-dark(#dfe6e4,#2a3539);--ink:light-dark(#163036,#e8efed);--mute:light-dark(#5b6f73,#9fb1b4);--main:light-dark(#1f6f66,#6cc5b8);--c0:#3b6fd8;--c1:#e07a5f;--c2:#2f9e6e;--c3:#7a5fd1;--c4:#d39a2c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.25;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(30px,4vw,44px);font-weight:700}h2{font-size:clamp(24px,3vw,32px);font-weight:700}h3{font-size:19px;font-weight:600}
+p{margin:0 0 .8em}.mute{color:var(--mute)}.en{font-family:"IBM Plex Sans",sans-serif;direction:ltr;text-align:left;unicode-bidi:isolate}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(--soft);padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+.view{display:none;padding-block:clamp(24px,4vw,48px)}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.logo svg{width:44px;height:30px}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+.nav a{color:var(--mute);text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:500;font-size:15px}
+.nav a:hover{background:var(--soft);color:var(--ink)}.nav a.on{background:var(--main);color:var(--bg)}
+.nav a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+@media(max-width:600px){.nav{margin:0 0 8px;width:100%;overflow-x:auto;flex-wrap:nowrap}.nav a{flex:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home"><svg viewBox="0 0 44 30" aria-hidden="true"><path d="M2 9V2h7M35 2h7v7M42 21v7h-7M9 28H2v-7" fill="none" stroke="var(--main)" stroke-width="2.5"/><text x="22" y="19.5" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" font-family="IBM Plex Sans,sans-serif">P.V</text></svg>منصة فريق P.V</a>
+  <nav class="nav" id="nav">
+    <a href="#home">الرئيسية</a><a href="#start">ابدأ هنا</a><a href="#roles">الأعضاء</a><a href="#coverage">التغطية</a><a href="#strategy">الاستراتيجية</a><a href="#governance">الحوكمة</a>
+  </nav>
+</div></header>
+<div class="me-bar" id="meBar"><div class="wrap" id="meIn"></div></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+.metro{position:relative;padding:8px 0}
+.metro ol{list-style:none;margin:0;padding:0;position:relative}
+.metro li{position:relative;padding-inline-start:58px;min-height:58px}
+.metro li::before{content:"";position:absolute;inset-inline-start:21px;top:0;bottom:0;width:8px;background:var(--c)}
+.metro li:first-child::before{top:22px}.metro li:last-child::before{bottom:auto;height:22px}
+.st{display:flex;flex-direction:column;align-items:flex-start;width:100%;text-align:start;background:none;border:0;padding:8px 12px;border-radius:12px;color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.st::before{content:"";position:absolute;inset-inline-start:13px;top:13px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:5px solid var(--c);box-sizing:border-box}
+.st:hover{background:var(--soft)}.st.on{background:var(--soft)}.st.on::before{background:var(--c)}
+.st b{font-weight:600;font-size:16.5px}.st small{color:var(--mute);font-size:13.5px;direction:ltr;unicode-bidi:isolate}
+.fork{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px 0 8px}
+.fork .st{border:1px dashed var(--line);padding:8px 10px}.fork .st::before{display:none}
+.fork .st b{font-size:15px}
+.panel{position:sticky;top:84px;background:var(--soft);border-radius:20px;padding:24px;border-top:8px solid var(--pc,var(--main))}
+.who{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:4px 12px;border-radius:99px;background:var(--bg);color:var(--ink)}
+.who i{width:12px;height:12px;border-radius:50%;background:var(--pc)}
+.io{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin:16px 0}
+.io div{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:14.5px}
+.io span{align-self:center;color:var(--mute);font-size:22px}
+.io div b{display:block;font-size:12.5px;color:var(--mute);font-weight:500}
+.files{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media(max-width:520px){.fork{grid-template-columns:minmax(0,1fr)}.io{grid-template-columns:minmax(0,1fr)}.io span{transform:rotate(90deg);justify-self:center}}
+</style>
+<main>
+<section class="view wrap" id="v-home">
+  <div class="hero">
+    <div>
+      <h1>كل إطار يمر بمحطات، ولكل محطة عضو مسؤول</h1>
+      <p class="mute">اضغط أي محطة في الخط لتعرف ماذا تفعل، وما الملف، ومن المسؤول عنها. الألوان هي الأعضاء الخمسة.</p>
+      <div class="metro" id="metro"></div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:18px}
+.card{background:var(--soft);border-radius:18px;padding:20px;border-top:6px solid var(--c,var(--main))}
+.card h3{margin-bottom:6px}.card p{font-size:15px;margin:0}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.step{background:var(--soft);border-radius:18px;padding:20px;position:relative}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--main);color:var(--bg);display:grid;place-items:center;font-weight:700;margin-bottom:10px}
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.wk{padding:18px;border-inline-start:1px solid var(--line)}.wk:first-child{border:0}
+.wk b{display:block}.wk ul{margin:8px 0 0;padding-inline-start:18px;font-size:15px}
+.wk.last{background:var(--soft)}
+@media(max-width:760px){.steps,.weeks{grid-template-columns:repeat(2,minmax(0,1fr))}.wk:nth-child(3){border-inline-start:0;border-top:1px solid var(--line)}.wk:nth-child(4){border-top:1px solid var(--line)}}
+@media(max-width:460px){.steps,.weeks{grid-template-columns:minmax(0,1fr)}.wk{border-inline-start:0;border-top:1px solid var(--line)}}
+</style>
+<section class="view wrap" id="v-strategy">
+  <h2>الاستراتيجية: كل عضو يملك جزءًا ويدافع عنه</h2>
+  <p class="mute">النظام شبه مكتمل. المطلوب الآن أن يفهم كل عضو جزءه فهمًا حقيقيًا، لأن لجنة المناقشة تسأل كل طالب.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>افهم</h3><p>اقرأ شرح جزئيتك في المنصة، ثم افتح ملفاتها في VS Code.</p></div>
+    <div class="step"><div class="n">2</div><h3>جرّب</h3><p>نفّذ التمرين: غيّر شيئًا صغيرًا وشاهد ما يتغير.</p></div>
+    <div class="step"><div class="n">3</div><h3>أنجز</h3><p>أكمل المهمة الباقية في جزئيتك.</p></div>
+    <div class="step"><div class="n">4</div><h3>دافع</h3><p>تدرّب على أسئلة المناقشة حتى تجيب دون أن تنظر.</p></div>
+  </div>
+  <div class="weeks">
+    <div class="wk"><b>الأسبوع 1</b><span class="mute">9 إلى 15 ديسمبر</span><ul><li>جلسة تعريفية وتوزيع</li><li>تدريب نموذج المشاجرة (تم)</li><li>زر إرسال الفريق</li></ul></div>
+    <div class="wk"><b>الأسبوع 2</b><span class="mute">16 إلى 22 ديسمبر</span><ul><li>تصوير مقاطع الاختبار</li><li>تقييم السقوط لكل شخص</li><li>قياس الإنذارات الكاذبة</li></ul></div>
+    <div class="wk"><b>الأسبوع 3</b><span class="mute">23 إلى 29 ديسمبر</span><ul><li>فيديو النظام الحقيقي</li><li>العرض بالنتائج الحقيقية</li></ul></div>
+    <div class="wk last"><b>الأسبوع 4</b><span class="mute">30 ديسمبر إلى 5 يناير</span><ul><li>التقرير النهائي</li><li>بروفة المناقشة</li><li>احتياط للإصلاحات</li></ul></div>
+  </div>
+  <p class="mute" style="margin-top:14px">اجتماع أسبوعي 20 دقيقة: ماذا أنجزت، ما الذي يعيقك، ماذا ستفعل الأسبوع القادم.</p>
+</section>
+
+<section class="view wrap" id="v-roles">
+  <h2>الأدوار: أربعة تخصصات وقائد يربطها</h2>
+  <p class="mute">كل لون هنا هو نفس لون الخط في خريطة النظام. اضغط البطاقة لتفتح صفحة العضو.</p>
+  <div class="cards" id="roles"></div>
+  <p class="mute" style="margin-top:12px;font-size:14px">الأسماء مؤقتة، وتنكتب بعد ما يوصل رد استبيان الفريق.</p>
+</section>
+
+<style>
+.mhead{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:22px 24px;border-radius:20px;background:var(--soft);border-inline-start:10px solid var(--c1)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:stretch;margin:22px 0}
+.fb{background:var(--bg);border:2px solid var(--c1);border-radius:16px;padding:16px}
+.fb h3{font-size:17px}.fb p{font-size:14.5px;margin:0}
+.fb .out{margin-top:10px;font-size:13.5px;background:var(--soft);border-radius:10px;padding:6px 10px}
+.arrow{align-self:center;font-size:26px;color:var(--c1)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:8px}
+.box{background:var(--soft);border-radius:18px;padding:20px}
+.box ol,.box ul{margin:0;padding-inline-start:20px}.box li{margin-bottom:6px}
+.task{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.task input{width:22px;height:22px;margin-top:4px;accent-color:var(--c1);flex:none}
+.qa{display:grid;gap:14px;margin-top:14px}
+.q{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--bg)}
+.q .lab{display:inline-block;font-size:12.5px;font-weight:600;color:var(--c1);margin-bottom:4px}
+.q .en,.ans .en{text-align:right}
+.q .en{font-size:17px;font-weight:500}
+.q .ar{font-size:16px;color:var(--mute);margin-top:2px}
+.q details{margin-top:12px}
+.q summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;background:var(--soft);font-weight:600;font-size:15px;list-style:none}
+.q summary::-webkit-details-marker{display:none}
+.q details[open] summary{background:var(--c1);color:#fff}
+.ans{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--soft);border-inline-start:4px solid var(--c1)}
+.ans .en{font-size:16px}.ans .ar{color:var(--ink)}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg);justify-self:center}.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.lhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.lhead h2{margin:6px 0 0}
+.prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:22px 0 26px}
+.prog button{all:unset;cursor:pointer;display:block;text-align:start}
+.prog button i{display:block;height:8px;border-radius:99px;background:var(--line);margin-bottom:8px;transition:background .3s}
+.prog button span{font-size:14px;color:var(--mute);font-weight:600}
+.prog button.done i,.prog button.on i{background:var(--mc)}
+.prog button.on span{color:var(--ink)}
+.prog button:focus-visible{outline:2px solid var(--mc);outline-offset:4px;border-radius:6px}
+.stage{display:none;animation:fadein .35s ease}
+.stage.on{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.stage{animation:none}}
+.stage h3{font-size:24px;margin:0 0 6px}
+.lead{font-size:18px;line-height:1.9;max-width:720px}
+.chain{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr) auto minmax(0,1fr);gap:10px;align-items:center;margin:22px 0}
+.chain .node{border:2px solid var(--pc);border-radius:16px;padding:14px;text-align:center;background:var(--bg)}
+.chain .node.me{background:color-mix(in srgb,var(--pc) 14%,var(--bg))}
+.chain .node b{display:block;font-size:17px}
+.chain .node small{color:var(--mute);font-size:14px}
+.chain .arr{color:var(--mute);font-size:22px}
+.sub{font-size:18px;margin:22px 0 10px}
+.story2{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:820px}
+.story2 li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;position:relative;padding-bottom:14px}
+.story2 li:not(:last-child)::after{content:"";position:absolute;inset-inline-start:38px;top:34px;bottom:0;width:2px;background:var(--line)}
+.who2{align-self:start;justify-self:center;font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;border:2px solid var(--pc);background:var(--bg);position:relative;z-index:1;white-space:nowrap}
+.story2 li>div{padding:8px 14px;border-radius:14px}
+.story2 li>div b{display:block;font-size:16.5px}
+.story2 li>div small{display:block;color:var(--mute);font-size:15px;line-height:1.8}
+.story2 li.me>div{background:color-mix(in srgb,var(--pc) 14%,var(--bg));border:2px solid var(--pc)}
+.story2 li.me>div small{color:var(--ink)}
+.story2 li.me .who2{background:var(--pc);color:#fff}
+.story2 li:not(.me)>div{opacity:.8}
+.fx{display:inline-block;margin-top:6px;direction:ltr;font:12.5px ui-monospace,Consolas,monospace;padding:2px 8px;border-radius:6px;background:var(--bg)}
+.split2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.split2>div{border-radius:14px;padding:12px 18px}
+.split2 h4{margin:0 0 6px;font-size:16px}
+.split2 ul{margin:0;padding-inline-start:20px;font-size:15.5px;line-height:1.9}
+.split2 .yes{background:color-mix(in srgb,var(--c2) 14%,var(--bg))}
+.split2 .no{background:var(--soft);color:var(--mute)}
+@media(max-width:640px){.split2{grid-template-columns:minmax(0,1fr)}.story2 li{grid-template-columns:64px minmax(0,1fr);gap:8px}.story2 li:not(:last-child)::after{inset-inline-start:31px}}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:6px 0 10px}
+.jobs div{background:var(--soft);border-radius:14px;padding:12px 16px;font-size:16px}
+.jobs b{color:var(--mc)}
+.lesson .files{display:grid;gap:8px;margin:16px 0}
+.lesson .file{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:14px}
+.lesson .file code{direction:ltr;text-align:left;font-size:14px;background:none;padding:0;font-weight:600}
+.tg{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.tg.k{background:color-mix(in srgb,var(--mc) 18%,var(--bg))}
+.tg.r{background:var(--soft);color:var(--mute)}
+.keys{display:grid;gap:12px;margin:16px 0}
+.key{border-inline-start:5px solid var(--mc);background:var(--soft);border-radius:14px;padding:14px 18px}
+.key b{font-size:17.5px;display:block;margin-bottom:4px}
+.key p{margin:0 0 8px;font-size:16px}
+.key .say{direction:ltr;text-align:right;font-size:14.5px;color:var(--mute)}
+.key .say::before{content:"قلها: ";direction:rtl;font-weight:700;color:var(--mc)}
+.cfile{border:1px solid var(--line);border-radius:16px;margin:14px 0;overflow:hidden}
+.cfile>header{padding:12px 16px;background:var(--soft);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.cfile>header code{direction:ltr;font-size:15px;font-weight:700;background:none;padding:0}
+.cfile>header span{color:var(--mute);font-size:14.5px}
+.grp{padding:8px 16px 0;font-size:13.5px;font-weight:700;color:var(--mute)}
+.fnr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;padding:9px 16px;border-top:1px solid var(--line);align-items:start}
+.fnr:first-of-type{border-top:0}
+.fnr>code{direction:ltr;text-align:left;font-size:13.5px;background:none;padding:0;padding-top:2px}
+.fnr.star{background:color-mix(in srgb,var(--mc) 7%,transparent)}
+.star .tg{margin-inline-start:6px}
+.fnr details{margin-top:8px}
+.fnr summary{cursor:pointer;display:inline-block;font-size:14px;font-weight:700;color:var(--mc);padding:4px 12px;border:1.5px solid var(--mc);border-radius:99px;list-style:none}
+.fnr summary::-webkit-details-marker{display:none}
+.fnr details[open] summary{background:var(--mc);color:#fff}
+.snip{margin:10px 0 6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;direction:ltr;text-align:left;font:13.5px/1.75 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.snip .cl{display:grid;grid-template-columns:26px minmax(0,1fr)}.snip .cl>i{font-style:normal;color:var(--mute);opacity:.7;user-select:none}.snip .cl>span{white-space:pre-wrap}
+.simple{margin:10px 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--c4) 14%,var(--bg));font-size:15.5px;line-height:1.8}
+.simple b{color:var(--ink)}
+.lines{display:grid;gap:6px;margin:8px 0 4px}
+.lines>div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:start;font-size:15px;line-height:1.8}
+.lk{font-size:12.5px;font-weight:700;text-align:center;padding:2px 6px;border-radius:8px;background:var(--soft);direction:rtl;unicode-bidi:plaintext;margin-top:3px}
+.ic{font-size:.88em;padding:1px 6px;border-radius:6px;background:color-mix(in srgb,var(--ink) 8%,transparent);unicode-bidi:isolate;overflow-wrap:anywhere}
+.cover{display:flex;gap:10px;align-items:center;padding:10px 16px;border-radius:12px;background:var(--soft);font-size:15px;margin:10px 0}
+.notes{margin:0;padding-inline-start:20px;font-size:15px}
+.notes li{margin:4px 0}
+.hk{color:light-dark(#6a4fc4,#c3b3ff)}.hs{color:light-dark(#1f7f55,#8ee0b4)}.hc{color:var(--mute)}
+.quiz{margin:26px 0 6px;border:2px dashed color-mix(in srgb,var(--mc) 60%,var(--line));border-radius:18px;padding:16px 18px}
+.quiz .qt{font-size:13px;font-weight:700;color:var(--mc)}
+.quiz p{font-size:17px;font-weight:600;margin:4px 0 12px}
+.opts{display:grid;gap:8px}
+.opts button{all:unset;cursor:pointer;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15.5px;background:var(--bg)}
+.opts button:hover,.opts button:focus-visible{border-color:var(--mc)}
+.opts button.right{border-color:var(--c2);background:color-mix(in srgb,var(--c2) 15%,var(--bg))}
+.opts button.wrong{border-color:#d9534f;background:color-mix(in srgb,#d9534f 12%,var(--bg))}
+.opts.answered button{pointer-events:none}
+.qfb{margin-top:10px;font-size:15px;display:none}
+.qfb.on{display:block}
+.lnav{display:flex;justify-content:space-between;gap:10px;margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.lnav button{all:unset;cursor:pointer;padding:11px 22px;border-radius:12px;font-weight:700;font-size:16px}
+.lnav .nx{background:var(--mc);color:#fff}
+.lnav .pv{background:var(--soft)}
+.lnav button[hidden]{display:none}
+.lnav button:focus-visible{outline:2px solid var(--mc);outline-offset:3px}
+.finish{display:none;text-align:center;padding:26px;border-radius:18px;background:color-mix(in srgb,var(--mc) 12%,var(--bg));margin-top:22px}
+.finish.on{display:block}
+.finish b{font-size:22px;display:block}
+@media(max-width:760px){.lesson .file{grid-template-columns:minmax(0,1fr)}.lines>div{grid-template-columns:58px minmax(0,1fr)}.chain{grid-template-columns:minmax(0,1fr)}.chain .arr{transform:rotate(-90deg);justify-self:center}.jobs{grid-template-columns:minmax(0,1fr)}.file{grid-template-columns:minmax(0,1fr)}.fnr{grid-template-columns:minmax(0,1fr)}}
+
+.lesson .q{--c1:var(--mc)}
+.mtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.mtabs a{display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);color:var(--mute);text-decoration:none;font-size:14.5px;font-weight:600}
+.mtabs a i{width:10px;height:10px;border-radius:50%;background:var(--pc)}
+.mtabs a:hover{border-color:var(--pc);color:var(--ink)}
+.mtabs a.on{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 14%,var(--bg));color:var(--ink)}
+.sq{border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:8px 0 6px}
+.sqbtn{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.sqbtn button{all:unset;cursor:pointer;padding:8px 16px;border-radius:10px;border:1.5px solid var(--line);font-weight:600;font-size:15px}
+.sqbtn button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sqbtn button:focus-visible{outline:2px solid var(--mc);outline-offset:2px}
+.sqh{font-size:15px;font-weight:600;margin:10px 0 8px}
+.sqh .lg{font-weight:400;color:var(--mute);font-size:13.5px;margin-inline-start:10px;display:inline-flex;align-items:center;gap:5px}
+.sqh .lg i,.sqg i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.sqg{display:grid;grid-template-columns:repeat(17,minmax(0,1fr));gap:4px;max-width:560px}
+.sqg i{width:auto;height:auto;aspect-ratio:1}
+.sqg .hit{background:#2f9e6e}.sqg .bad{background:#d9534f}
+.sq .miss,.sqg .miss{background:var(--soft);border:1.5px solid #d9534f}
+.sq .okc,.sqg .okc{background:var(--soft);border:1px solid var(--line)}
+.sqt{font-size:15px;margin:6px 0 4px}
+
+.howopen{background:color-mix(in srgb,var(--c0) 9%,var(--bg));border:1px solid color-mix(in srgb,var(--c0) 30%,var(--line));border-radius:16px;padding:14px 18px;margin:18px 0 22px;font-size:15.5px}
+.howopen ol{margin:6px 0 0;padding-inline-start:22px;line-height:2}
+.lang{border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:0 0 16px;background:var(--bg)}
+.lang header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.lang header b{font-size:21px;font-family:"IBM Plex Sans",sans-serif;color:var(--mc)}
+.lang .what{font-size:16.5px;margin:0 0 12px}
+.lang .where{display:flex;flex-direction:column;gap:6px;background:var(--soft);border-radius:12px;padding:10px 14px;font-size:15px}
+.lang .wl{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:2px}
+.lang .ex{margin-top:14px}
+.lang .snip{margin-top:6px}
+.lines>div{grid-template-columns:minmax(96px,max-content) minmax(0,1fr)}
+.lk{max-width:230px;overflow-wrap:anywhere}
+.snip .cl{grid-template-columns:40px minmax(0,1fr)!important}
+.fnr .nm{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.fnr .nm code{unicode-bidi:isolate;direction:ltr;text-align:left;font-size:13.5px;background:none;padding:0}
+@media(max-width:760px){.lines>div{grid-template-columns:minmax(0,1fr);gap:2px}.lk{justify-self:start;max-width:none}}
+.lnb{font-size:12px;font-weight:600;color:var(--mute);background:var(--soft);border-radius:6px;padding:1px 8px;white-space:nowrap}
+.cover{flex-direction:column;align-items:flex-start;gap:6px}
+.kinds{display:flex;flex-wrap:wrap;gap:8px}
+.kinds span{background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:14px}
+.kinds b{color:var(--mc)}
+.dupnote{border:1px solid var(--line);border-inline-start:5px solid var(--mc);border-radius:14px;padding:14px 18px;margin:0 0 16px;background:var(--bg)}
+.dupnote h4{margin:0 0 6px;font-size:16.5px}
+.dupnote table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0}
+.dupnote td{padding:6px 10px;border-top:1px solid var(--line);vertical-align:top}
+.dupnote td:first-child{direction:ltr;text-align:right;font:13.5px ui-monospace,Consolas,monospace;white-space:nowrap;width:1%}
+</style>
+<div id="lessons"></div>
+<style>
+[hidden]{display:none!important}
+.gate{max-width:820px}
+.gcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+.gcard{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--bg)}
+.gcard h3{margin-bottom:6px}
+.gcard p{font-size:15.5px;color:var(--mute)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:12px;background:var(--main);color:var(--bg);font-weight:700;font-size:16px}
+.btn.line{background:var(--soft);color:var(--ink)}
+.btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.btn.danger{background:#d9534f;color:#fff}
+.btn:focus-visible,.pin input:focus-visible,.tf:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.btn[aria-busy=true]{opacity:.6;pointer-events:none}
+.pin{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.pin input,.tf{font:inherit;font-size:20px;letter-spacing:.3em;text-align:center;width:9ch;min-height:46px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);direction:ltr}
+.tf{letter-spacing:normal;text-align:start;font-size:16px;width:100%;padding:0 12px;direction:rtl}
+.err{color:#d9534f;font-size:14.5px;margin:8px 0 0;min-height:1em}
+.notice{background:color-mix(in srgb,var(--c4) 14%,var(--bg));border-radius:14px;padding:12px 16px;font-size:15px;margin:14px 0}
+.sv{max-width:820px}
+.sq2{border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 12px}
+.sq2 legend{font-weight:700;font-size:16.5px;padding:0 4px}
+.sq2 .hint{font-size:14px;color:var(--mute);margin:2px 0 8px}
+.chs{display:grid;gap:8px}
+.chs.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chs.row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chs label{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-size:15.5px;min-height:44px}
+.chs label:has(input:checked){border-color:var(--main);background:color-mix(in srgb,var(--main) 10%,var(--bg))}
+.chs input{accent-color:var(--main);width:18px;height:18px;flex:none}
+.codebox{text-align:center;border:2px solid var(--main);border-radius:20px;padding:26px;margin:20px 0}
+.codebox .digits{font:700 54px/1.1 "IBM Plex Sans",sans-serif;letter-spacing:.25em;direction:ltr;color:var(--main);margin:10px 0}
+.me-bar{background:color-mix(in srgb,var(--pc,var(--main)) 12%,var(--bg));border-bottom:1px solid var(--line);display:none}
+.me-bar.on{display:block}
+.me-bar .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;min-height:48px;font-size:15px}
+.me-bar a{color:var(--ink);font-weight:700}
+.me-bar button{all:unset;cursor:pointer;color:var(--mute);font-size:14px;margin-inline-start:auto;text-decoration:underline}
+.adm{width:100%;border-collapse:collapse;font-size:14.5px}
+.adm th{text-align:start;font-size:13px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}
+.adm td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.adm select{font:inherit;min-height:38px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:0 8px}
+.adm .code{font:700 17px "IBM Plex Sans",sans-serif;letter-spacing:.15em;direction:ltr}
+.bars{display:grid;gap:3px;min-width:150px}
+.bars div{display:grid;grid-template-columns:62px minmax(0,1fr) 30px;gap:6px;align-items:center;font-size:12.5px}
+.bars i{display:block;height:8px;border-radius:99px;background:var(--pc)}
+.bars span:last-child{direction:ltr;text-align:left;color:var(--mute)}
+.ansl{font-size:13.5px;color:var(--mute);line-height:1.7;max-width:280px}
+.admwrap{border:1px solid var(--line);border-radius:16px;overflow:auto;margin-top:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:var(--soft)}
+@media(max-width:700px){.gcards,.chs.grid{grid-template-columns:minmax(0,1fr)}.chs.row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<section class="view wrap gate" id="v-start">
+  <h2>ابدأ هنا</h2>
+  <p class="mute">كل عضو له درس خاص بدوره. أول مرة تعبّي استبيانًا قصيرًا، والمنصة تختار لك الدور الأنسب، وتعطيك رقم دخول.</p>
+  <div class="notice" data-nodb hidden>الربط مع قاعدة البيانات ما تم بعد. القائد يجهّزه مرة وحدة، وبعدها يشتغل الاستبيان والدخول.</div>
+  <div class="gcards">
+    <div class="gcard"><h3>أول مرة؟</h3><p>8 أسئلة، تاخذ دقيقتين. وفي الآخر تحصل على رقم دخولك.</p><a class="btn" href="#survey">ابدأ الاستبيان</a></div>
+    <div class="gcard"><h3>عندك رقم دخول؟</h3><p>اكتب رقمك من 4 أرقام، ويفتح لك درسك.</p>
+      <form class="pin" id="loginF"><input id="loginCode" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="رقم الدخول" placeholder="0000"><button class="btn" type="submit">ادخل</button></form>
+      <p class="err" id="loginErr" aria-live="polite"></p></div>
+  </div>
+  <p class="mute" style="font-size:14px"><a href="#admin">دخول القائد</a></p>
+</section>
+
+<section class="view wrap sv" id="v-survey">
+  <h2>استبيان الأدوار</h2>
+  <p class="mute">ما فيه إجابة صح أو غلط. جاوب على حسب اللي تحبه وتعرفه فعلًا، عشان يطلع لك الدور اللي يناسبك.</p>
+  <div class="notice" data-nodb hidden>الربط مع قاعدة البيانات ما تم بعد، فما ينحفظ الاستبيان الحين.</div>
+  <form id="survey" novalidate>
+    <fieldset class="sq2"><legend>اسمك</legend><input class="tf" id="sName" maxlength="40" autocomplete="name" placeholder="مثل: فيصل" aria-describedby="sNameErr"><p class="err" id="sNameErr"></p></fieldset>
+    <div id="sQs"></div>
+    <p class="err" id="sErr" aria-live="polite"></p>
+    <button class="btn" type="submit" id="sSend">أرسل الإجابات واحصل على رقم دخولك</button>
+  </form>
+  <div id="sDone" hidden></div>
+</section>
+
+<section class="view wrap" id="v-admin">
+  <h2>لوحة القائد</h2>
+  <p class="mute">هنا تشوف إجابات الفريق، ونقاط كل عضو، والدور اللي اختارته المنصة. وتقدر تعدّل الاسم أو الدور. ما أحد يدخل هنا غيرك.</p>
+  <div class="notice" data-nodb hidden>الربط مع قاعدة البيانات ما تم بعد.</div>
+  <form class="pin" id="admF"><input id="admPin" inputmode="numeric" maxlength="6" type="password" autocomplete="off" aria-label="رقم القائد" placeholder="••••••"><button class="btn" type="submit">ادخل</button></form>
+  <p class="err" id="admErr" aria-live="polite"></p>
+  <div id="admBody" hidden>
+    <div class="pin" style="margin-top:18px"><label for="admLeader" style="font-weight:700">اسمك (القائد)</label><input class="tf" id="admLeader" maxlength="40" style="max-width:260px"><button class="btn sm line" id="admLeaderSave" type="button">احفظ</button><button class="btn sm line" id="admRefresh" type="button">حدّث القائمة</button></div>
+    <div class="admwrap"><table class="adm" id="admT"></table></div>
+    <p class="mute" style="font-size:14px;margin-top:10px">«تلقائي» يعني المنصة تختار الدور من الاستبيان. إذا اخترت دورًا بيدك، المنصة توزّع الأدوار الباقية على الباقين.</p>
+  </div>
+</section>
+
+<style>
+.covk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.covk div{background:var(--soft);border-radius:16px;padding:16px 18px}
+.covk b{display:block;font-size:28px;line-height:1.3;margin-top:4px}
+.covk span{color:var(--mute);font-size:14.5px;font-weight:600}
+.covm{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:10px 0 26px}
+.covm a{display:block;border:1.5px solid var(--line);border-top:6px solid var(--pc);border-radius:14px;padding:12px 14px;color:var(--ink);text-decoration:none}
+.covm a:hover{border-color:var(--pc)}
+.covm b{display:block;font-size:22px}.covm span{font-size:14px;color:var(--mute)}
+.covt{width:100%;border-collapse:collapse;font-size:15px}
+.covt th{text-align:start;font-size:13.5px;color:var(--mute);font-weight:600;padding:8px 12px;border-bottom:1px solid var(--line)}
+.covt td{padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.covt td:first-child{direction:ltr;text-align:right;font:13.5px ui-monospace,Consolas,monospace}
+.covt tr.dir td{background:var(--soft);font-weight:700;font-size:13.5px;color:var(--mute)}
+.covt .own{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.covt .own i{width:10px;height:10px;border-radius:50%;background:var(--pc)}
+#covmodels td:first-child{direction:rtl;text-align:start;font:inherit;font-weight:600}
+.ok{color:#2f9e6e;font-weight:700}.bad{color:#d9534f;font-weight:700}
+.covwrap{border:1px solid var(--line);border-radius:16px;overflow:auto}
+@media(max-width:760px){.covk{grid-template-columns:minmax(0,1fr)}.covm{grid-template-columns:repeat(2,minmax(0,1fr))}.covt td:first-child{font-size:12.5px;overflow-wrap:anywhere}}
+</style>
+<section class="view wrap" id="v-coverage">
+  <h2>التغطية: هل كل ملف مشروح؟</h2>
+  <p class="mute">قائمة الملفات مأخوذة من مجلد المشروع نفسه. لكل ملف عضو مسؤول عنه، ويكون مشروحًا في صفحة ذلك العضو. الأرقام تنحسب تلقائيًا من صفحات الأعضاء.</p>
+  <div class="covk" id="covk"></div>
+  <div class="covm" id="covm"></div>
+  <h3>النماذج والأدوات</h3>
+  <div class="covwrap" style="margin:10px 0 26px"><table class="covt" id="covmodels"></table></div>
+  <h3>ملفات المشروع</h3>
+  <p class="mute" style="font-size:14.5px">غير محسوبة: المكتبات الجاهزة (Bulma والخط)، والملفات اللي تنتج من التشغيل والتدريب (البيانات، والنماذج، والتقارير).</p>
+  <div class="covwrap"><table class="covt" id="covt"></table></div>
+</section>
+
+<section class="view wrap" id="v-governance">
+  <h2>الحوكمة: الذكاء الاصطناعي في نظامنا محكوم</h2>
+  <p class="mute">النموذج يكتشف، والقواعد تضبط التنبيه، والإنسان يقرر، والسجل يوثّق.</p>
+  <div class="cards">
+    <div class="card" style="--c:var(--c0)"><h3>حوكمة البيانات</h3><p>لا تحليل للوجوه، والتخزين محلي داخل المنشأة، والعمل دون إنترنت.</p></div>
+    <div class="card" style="--c:var(--c2)"><h3>حوكمة القرار</h3><p>حد الثقة، ومدة التأكيد، والمناطق، ومنع التكرار: كلها إعدادات تتحكم بها الإدارة.</p></div>
+    <div class="card" style="--c:var(--c1)"><h3>الإشراف البشري</h3><p>المناوب يؤكد أو يرفض، والحذف بسبب، والاسترجاع للمشرف فقط.</p></div>
+    <div class="card" style="--c:var(--c3)"><h3>المساءلة</h3><p>دخول برمز سري، وسبب مع كل تنبيه، وسجل لا يُعدَّل ولا يُحذف.</p></div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+const C = ['var(--c0)','var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
+const OWN = ['قائد الفريق','العضو 1','العضو 2','العضو 3','العضو 4'];
+const ROLE = ['التكامل والتشغيل','الواجهات','الباك اند','النماذج والرؤية','التدريب والاختبارات'];
+const S = [
+ {id:'cam',o:0,n:'الكاميرا',f:'config/settings.yaml',d:'مصدر الصورة: كاميرا IP أو جوال (DroidCam) أو USB. عنوان كل كاميرا مكتوب في الإعدادات.',i:'بث مباشر',x:'إطارات متتالية',files:['config/settings.yaml']},
+ {id:'read',o:0,n:'قراءة الفيديو',f:'core/camera.py',d:'يقرأ الكاميرا في خيط مستقل حتى لا يتأخر النظام، ويعيد الاتصال تلقائيًا إذا انقطعت.',i:'رابط الكاميرا',x:'إطار + وقت',files:['core/camera.py','core/pipeline.py']},
+ {id:'det',o:3,n:'الكشف والتتبع',f:'core/detector.py',d:'نموذج YOLO11n-Pose الجاهز يرى كل شخص ويحدد 17 نقطة في جسمه، وByteTrack يعطيه رقم تتبع ثابتًا. يعمل على كرت Intel عبر OpenVINO.',i:'إطار',x:'مربع + رقم + 17 نقطة',files:['core/detector.py']},
+ {id:'filt',o:3,n:'فلتر الإنسان',f:'core/filters.py',d:'يتأكد أن الشكل إنسان قبل أي قرار: عدد النقاط، الكتفان، الرأس أو الورك، الحجم، والتشريح. يرفض الكيبلات والظلال.',i:'كل ما كشفه YOLO',x:'أشخاص مؤكدون فقط',files:['core/filters.py']},
+ {id:'models',o:4,n:'ملفات النماذج',f:'models/*.joblib',d:'نماذج السقوط والمشاجرة المدرّبة. تأتي من التدريب على بيانات حقيقية، ونتائج اختبارها في training/reports.',i:'فيديوهات التدريب',x:'fall.joblib و violence.joblib',files:['training/','training/reports/','tools/evaluate.py','tests/']},
+ {fork:[
+  {id:'fall',o:3,n:'السقوط',f:'rules/fall.py',d:'15 رقمًا عن حركة الجسم في ثانيتين تدخل نموذج السقوط المدرّب، ثم قاعدة: لم ينهض خلال ثانية، وليس على سرير.',i:'أشخاص مؤكدون',x:'حادثة سقوط + نسبة + سبب',files:['rules/fall.py','rules/fall_features.py','models/fall.joblib']},
+  {id:'fight',o:3,n:'المشاجرة',f:'rules/violence.py',d:'13 رقمًا لكل شخصين متقاربين تدخل نموذج المشاجرة، ثم قاعدة: الاشتباك يستمر ثانية كاملة.',i:'أزواج متقاربة',x:'حادثة اشتباك + نسبة + سبب',files:['rules/violence.py','rules/violence_features.py','models/violence.joblib']},
+  {id:'zone',o:3,n:'المنطقة',f:'rules/zone_intrusion.py',d:'سياسة ترسمها الإدارة: هل نقطة القدمين داخل المنطقة المحظورة أكثر من 1.5 ثانية؟',i:'أشخاص + المضلع المرسوم',x:'حادثة دخول + المكان',files:['rules/zone_intrusion.py','tools/draw_zones.py']}]},
+ {id:'alert',o:2,n:'مدير التنبيهات',f:'alerts/manager.py',d:'يحوّل الحادثة إلى تنبيه، ويمنع تكرار نفس التنبيه 15 ثانية، ويحفظ صورة ومقطع 10 ثوانٍ (5 قبل و5 بعد).',i:'حادثة',x:'تنبيه + صورة + مقطع',files:['alerts/manager.py','alerts/clips.py']},
+ {id:'store',o:2,n:'التخزين',f:'storage/local.py',d:'قاعدة SQLite محلية: جدول التنبيهات، وجدول الأحداث المحمي بـ Trigger يمنع التعديل والحذف. Supabase خيار سحابي.',i:'تنبيه',x:'سجل محفوظ',files:['storage/local.py','storage/supabase_store.py']},
+ {id:'api',o:2,n:'الخادم والـ API',f:'dashboard/app.py',d:'خادم Starlette على Uvicorn: روابط API تعطي التنبيهات وتستقبل قرارات المناوب بعد التحقق من رمز الجلسة، وبث MJPEG للكاميرا.',i:'طلبات المتصفح',x:'بيانات JSON',files:['dashboard/app.py','core/staff.py']},
+ {id:'ui',o:1,n:'واجهة المناوب',f:'dashboard/static/index.html',d:'الصفحة التي يراها المناوب: تسأل الخادم كل ثانيتين، وتعرض التنبيه بصورته ومقطعه وسببه، وأزرار التأكيد والرفض.',i:'JSON من الـ API',x:'شاشة + أزرار',files:['dashboard/static/index.html','dashboard/static/pv.css','locales/ar.json']},
+ {id:'op',o:2,n:'المناوب يقرر',f:'core/staff.py',d:'يدخل برقمه ورمزه السري، يرى المقطع والسبب، ثم يؤكد أو يرفض. الحذف يحتاج سببًا، والاسترجاع للمشرف.',i:'تنبيه + مقطع + سبب',x:'قرار بشري',files:['core/staff.py','config/staff.yaml']},
+ {id:'log',o:2,n:'سجل القرارات',f:'core/audit.py',d:'كل قرار وكل محاولة دخول فاشلة تُسجَّل باسم الموظف، ويمكن تصدير السجل إلى Excel.',i:'قرار',x:'سجل لا يُعدَّل',files:['core/audit.py']}
+];
+const all = S.flatMap(s => s.fork || [s]);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn = s => '<button class="st" data-id="' + s.id + '" style="--c:' + C[s.o] + '"><b>' + esc(s.n) + '</b><small>' + esc(s.f) + '</small></button>';
+document.getElementById('metro').innerHTML = '<ol>' + S.map(s => s.fork
+  ? '<li style="--c:var(--c3)"><div class="fork">' + s.fork.map(btn).join('') + '</div></li>'
+  : '<li style="--c:' + C[s.o] + '">' + btn(s) + '</li>').join('') + '</ol>';
+const panel = document.getElementById('panel');
+function show(id){
+  const s = all.find(x => x.id === id) || all[0];
+  panel.style.setProperty('--pc', C[s.o]);
+  panel.innerHTML = '<span class="who"><i></i>' + (((window.PV_NAMES || {})[s.o]) || OWN[s.o]) + '</span><h2 style="margin-top:12px">' + esc(s.n) + '</h2><p>' + esc(s.d) + '</p>'
+    + '<div class="io"><div><b>يدخل</b>' + esc(s.i) + '</div><span aria-hidden="true">←</span><div><b>يخرج</b>' + esc(s.x) + '</div></div>'
+    + '<b style="font-size:14px">الملفات</b><div class="files">' + s.files.map(f => '<code>' + esc(f) + '</code>').join('') + '</div>';
+  document.querySelectorAll('.st').forEach(b => b.classList.toggle('on', b.dataset.id === s.id));
+}
+document.getElementById('metro').addEventListener('click', e => { const b = e.target.closest('.st'); if (b) show(b.dataset.id); });
+show('det');
+
+const R = [
+ {o:1,t:'الواجهات (Frontend)',d:'شاشة المناوب: التنبيهات، والبث، والأزرار، والإحصائيات.',h:'#member-1'},
+ {o:2,t:'الباك اند (Backend)',d:'الخادم والـ API، والدخول والصلاحيات، وقاعدة البيانات، والسجل.',h:'#member-2'},
+ {o:3,t:'النماذج والرؤية (AI)',d:'YOLO، وفلتر الإنسان، وقرارات السقوط والمشاجرة والمنطقة.',h:'#member-3'},
+ {o:4,t:'التدريب والاختبارات',d:'البيانات، وتدريب النموذجين، وقياس الدقة، والاختبار الميداني.',h:'#member-4'},
+ {o:0,t:'القائد: التكامل',d:'خط المعالجة والإعدادات، وربط الأجزاء، والاجتماعات والبروفة.',h:'#leader'}
+];
+document.getElementById('roles').innerHTML = R.map(r => '<a class="card" href="' + r.h + '" style="--c:' + C[r.o] + ';color:inherit;text-decoration:none"><span class="who" style="--pc:' + C[r.o] + '"><i></i><span data-who="' + r.o + '">' + OWN[r.o] + '</span></span><h3 style="margin-top:10px">' + esc(r.t) + '</h3><p class="mute">' + esc(r.d) + '</p></a>').join('');
+const LESSONS = [];
+const KW = /\b(async|def|await|return|if|elif|else|not|or|and|is|None|for|while|in|continue|break|True|False|class|with|try|except|import|from|const|let|function|new|CREATE|TRIGGER|IF|NOT|EXISTS|BEFORE|UPDATE|DELETE|ON|BEGIN|SELECT|RAISE|ABORT|END)\b/g;
+const hl = line => {
+  const ci = line.search(/(^|\s)(#|\/\/)/);
+  const body = ci >= 0 ? line.slice(0, ci) : line, cm = ci >= 0 ? '<span class="hc">' + esc(line.slice(ci)) + '</span>' : '';
+  return esc(body).replace(/(&quot;[^&]*?&quot;|&#39;[^&]*?&#39;|`[^`]*`)/g, '\u0001$1\u0002').split(/(\u0001.*?\u0002)/).map(p => p.startsWith('\u0001') ? '<span class="hs">' + p.slice(1, -1) + '</span>' : p.replace(KW, '<span class="hk">$1</span>')).join('') + cm;
+};
+const RICH = /[A-Za-z_\/][\w().=\[\]'\/*-]*(?<!\.)(?:[ ,]+[A-Za-z0-9_(.=][\w().=\[\]'\/*-]*(?<![.,]))*/g;
+const trimRich = m => {
+  let s = m;
+  for (let k = 0; k < 4; k++) {
+    const o = (s.match(/\(/g) || []).length, c = (s.match(/\)/g) || []).length;
+    if (o > c) s = s.slice(0, s.lastIndexOf('(')).replace(/[ ,]+$/, '');
+    else if (c > o && s.endsWith(')')) s = s.slice(0, -1);
+    else break;
+  }
+  return s;
+};
+const rich = t => { t = String(t); let out = '', last = 0; t.replace(RICH, (m0, i) => { const m = trimRich(m0); if (!m || i < last) return m0; out += esc(t.slice(last, i)) + '<code class="ic" dir="ltr">' + esc(m) + '</code>'; last = i + m.length; return m0; }); return out + esc(t.slice(last)); };
+const LC = ['var(--c0)','var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
+const LWHO = ['القائد','العضو 1','العضو 2','العضو 3','العضو 4'];
+const STAGES = ['دورك','ملفاتك','كودك','المناقشة'];
+
+const snipHtml = (code, start) => '<div class="snip">' + code.split('\n').map((l, k) => '<span class="cl"><i>' + ((start || 1) + k) + '</i><span>' + hl(l) + '</span></span>').join('') + '</div>';
+const noteHtml = notes => '<div class="lines">' + notes.map(([k, x]) => '<div><span class="lk">' + (/^[0-9]/.test(k) ? 'سطر ' + esc(k) : /^[a-z_<.#:\-]/i.test(k) ? '<code dir="ltr">' + esc(k) + '</code>' : esc(k)) + '</span><span>' + rich(x) + '</span></div>').join('') + '</div>';
+const stageNames = L => L.langs ? ['لغاتك', 'دورك', 'ملفاتك', 'كودك', 'المناقشة'] : STAGES;
+function langsHtml(L) {
+  const g = L.langs;
+  return '<h3>لغاتك وأدواتك</h3><p class="lead">' + g.lead + '</p>'
+    + '<div class="howopen"><b>تبي تشوفها في الملف الأصلي؟</b><ol><li>افتح VS Code، ثم <code dir="ltr">File &gt; Open Folder</code>، واختر مجلد المشروع <code dir="ltr">C:\\Users\\faalh\\prison-vision\\prison-vision</code>.</li><li>اضغط <code dir="ltr">Ctrl + P</code> واكتب اسم الملف، مثل <code dir="ltr">index.html</code>.</li><li>اضغط <code dir="ltr">Ctrl + G</code> واكتب رقم السطر المكتوب هنا.</li></ol></div>'
+    + g.items.map(it => '<div class="lang"><header><b dir="ltr">' + esc(it.name) + '</b><span class="tg ' + (it.main ? 'k' : 'r') + '">' + (it.main ? 'تستخدمها كثير' : 'تستخدمها قليل') + '</span></header>'
+      + '<p class="what">' + rich(it.what) + '</p>'
+      + '<div class="where"><span class="wl">وين تلقاها:</span>' + it.where.map(([f, t]) => '<span><code dir="ltr">' + esc(f) + '</code> ' + esc(t) + '</span>').join('') + '</div>'
+      + '<div class="ex"><span class="wl">مثال من كودك (' + esc(it.file) + '، السطر ' + it.start + '):</span>' + snipHtml(it.code, it.start) + noteHtml(it.notes) + '</div></div>').join('')
+    + quizHtml(g.quiz);
+}
+
+const KIND = {fn: 'دوال وكلاسات', ui: 'أجزاء صفحة وتنسيق وكلمات', cfg: 'إعدادات وثوابت', test: 'اختبارات', file: 'ملفات صغيرة تنشرح بسطر'};
+function kindOf(r, sec) {
+  const n = r[0], f = sec.f;
+  if (/test_/.test(n)) return 'test';
+  if (/^(routes|Mount|TRIGGER|SCHEMA|--)/.test(n)) return 'cfg';
+  if (/\.css|locales\//.test(f) || /^[<#]/.test(n)) return 'ui';
+  if (/\.ya?ml$/.test(f) && !/\.py/.test(f)) return 'cfg';
+  if (!n.includes('(') && (/^[A-Z_][A-Z0-9_]*( *\/ *[A-Z_][A-Z0-9_]*)*( \.\.\. [A-Z_]+)?$/.test(n) || /^(routes|Mount|TRIGGER|SCHEMA)/.test(n))) return 'cfg';
+  if (!n.includes('(') && /\.(py|md|json|ya?ml|txt|toml)$/.test(n.split(' / ')[0])) return 'file';
+  return 'fn';
+}
+function breakdown(L) {
+  const c = {};
+  L.code.forEach(sec => sec.rows.forEach(r => { if (typeof r !== 'string') { const k = kindOf(r, sec); c[k] = (c[k] || 0) + 1; } }));
+  return c;
+}
+function quizHtml(q) {
+  return '<div class="quiz" data-right="' + q.r + '" data-fb="' + esc(q.fb) + '"><span class="qt">اختبر نفسك</span><p>' + rich(q.q) + '</p><div class="opts">' + q.a.map(x => '<button>' + rich(x) + '</button>').join('') + '</div><div class="qfb" aria-live="polite"></div></div>';
+}
+function rowHtml(r, ln) {
+  if (typeof r === 'string') return '<div class="grp">' + esc(r) + '</div>';
+  const [n, d, code, notes, simple] = r;
+  const nm = '<div class="nm"><code>' + esc(n) + '</code>' + (ln && ln[n] ? '<span class="lnb">السطر ' + ln[n] + '</span>' : '') + '</div>';
+  if (!code) return '<div class="fnr">' + nm + '<div>' + rich(d) + '</div></div>';
+  return '<div class="fnr star">' + nm + '<div>' + rich(d) + '<span class="tg k">مهم للمناقشة</span><details><summary>افهمه سطرًا سطرًا</summary>'
+    + '<div class="simple"><b>ببساطة:</b> ' + rich(simple) + '</div>'
+    + snipHtml(code) + noteHtml(notes) + '</details></div></div>';
+}
+function lessonHtml(L) {
+  const me = L.o, tabs = [1, 2, 3, 4, 0].map(o => {
+    const t = LESSONS.find(x => x.o === o);
+    return '<a href="#' + t.id + '" style="--pc:' + LC[o] + '"' + (o === me ? ' aria-current="page" class="on"' : '') + '><i></i><span data-who="' + o + '">' + LWHO[o] + '</span></a>';
+  }).join('');
+  const story = '<ol class="story2">' + L.story.map(([o, t, d, f]) => '<li class="' + (o === me ? 'me' : '') + '" style="--pc:' + LC[o] + '"><span class="who2">' + (o === me ? 'أنت' : '<span data-who="' + o + '">' + LWHO[o] + '</span>') + '</span><div><b>' + esc(t) + '</b><small>' + rich(d) + '</small>' + (f && o === me ? '<span class="fx">' + esc(f) + '</span>' : '') + '</div></li>').join('') + '</ol>';
+  const all = L.code.flatMap(f => f.rows.filter(r => typeof r !== 'string'));
+  return '<section class="view wrap lesson" id="v-' + L.id + '" style="--mc:' + LC[me] + '">'
+    + '<nav class="mtabs" aria-label="صفحات الأعضاء">' + tabs + '</nav>'
+    + '<div class="lhead"><div><span class="who" style="--pc:' + LC[me] + '"><i></i><span data-who="' + me + '">' + LWHO[me] + '</span></span><h2>' + esc(L.title) + '</h2></div><span class="mute" style="font-size:14px">مدة الدرس: ' + L.dur + ' دقيقة تقريبًا</span></div>'
+    + '<div class="prog"></div>'
+    + (L.langs ? '<div class="stage">' + langsHtml(L) + '</div>' : '')
+    + '<div class="stage"><h3>دورك</h3><p class="lead">' + L.lead + '</p><h4 class="sub">' + esc(L.storyTitle || 'قصة تنبيه واحد: وين تجي أنت؟') + '</h4>' + story
+    + '<div class="split2"><div class="yes"><h4>شغلك</h4><ul>' + L.yes.map(x => '<li>' + rich(x) + '</li>').join('') + '</ul></div><div class="no"><h4>مو شغلك</h4><ul>' + L.no.map(x => '<li>' + rich(x) + '</li>').join('') + '</ul></div></div>'
+    + quizHtml(L.quiz[0]) + '</div>'
+    + '<div class="stage"><h3>ملفاتك</h3><p class="lead">هذي كل ملفاتك (' + L.files.length + ' ' + (L.files.length > 10 ? 'ملفًا' : 'ملفات') + '). ركّز على «أساسي»، والباقي يكفي تعرف فكرته.</p><div class="files">'
+    + L.files.map(([f, d, k]) => '<div class="file"><code>' + esc(f) + '</code><span>' + rich(d) + '</span><span class="tg ' + k + '">' + (k === 'k' ? 'أساسي' : 'اعرف فكرته') + '</span></div>').join('') + '</div>'
+    + (L.filesNote ? '<p class="mute" style="font-size:14.5px">' + rich(L.filesNote) + '</p>' : '') + quizHtml(L.quiz[1]) + '</div>'
+    + '<div class="stage"><h3>نمر على كودك</h3><p class="lead">كل دالة بجملة. اللي عليها «مهم للمناقشة» افتحها وافهمها سطرًا سطرًا، والباقي اقرأه وامشِ.</p>'
+    + (() => { const b = breakdown(L); return '<div class="cover"><b>هنا كل كودك بدون استثناء: ' + all.length + ' عنصرًا، منها ' + all.filter(r => r[2]).length + ' مهمة للمناقشة.</b><span class="mute">العنصر مو دايم دالة. هذا تقسيمها:</span><div class="kinds">' + Object.keys(KIND).filter(k => b[k]).map(k => '<span><b>' + b[k] + '</b> ' + KIND[k] + '</span>').join('') + '</div><span class="mute" style="font-size:13.5px">وبعض الأسطر تجمع دالتين أو أكثر صغيرة في سطر واحد، مثل <code dir="ltr">get() / allowed()</code>.</span></div>'; })()
+    + (L.codeNote || '')
+    + L.code.map(f => '<div class="cfile"><header><code>' + esc(f.f) + '</code><span>' + esc(f.sub) + '</span></header>' + f.rows.map(x => rowHtml(x, f.ln)).join('') + '</div>').join('')
+    + quizHtml(L.quiz[3])
+    + '</div>'
+    + '<div class="stage"><h3>المناقشة</h3><p class="lead">فهمت كودك، الحين جهّز نفسك للجنة. أول شيء 5 نقاط لازم تحفظها، وتحت كل نقطة جملة تقولها بالإنجليزي. وبعدها أسئلة المناقشة.</p><h4 class="sub">أهم 5 نقاط</h4><div class="keys">'
+    + L.keys.map(([t, d, en]) => '<div class="key"><b>' + esc(t) + '</b><p>' + rich(d) + '</p><div class="say">' + esc(en) + '</div></div>').join('') + '</div>'
+    + (L.extra || '') + quizHtml(L.quiz[2])
+    + '<h4 class="sub" style="margin-top:30px">أسئلة المناقشة</h4><p class="mute">جاوب بصوت عالٍ أولًا، ثم اضغط «اظهر الجواب».</p><div class="qa">'
+    + L.qa.map((q, i) => '<div class="q"><span class="lab">السؤال ' + (i + 1) + '</span><div class="en">' + esc(q.qe) + '</div><div class="ar">' + esc(q.qa) + '</div><details><summary>اظهر الجواب</summary><div class="ans"><div class="en">' + esc(q.ae) + '</div><div class="ar">' + esc(q.aa) + '</div></div></details></div>').join('')
+    + '</div><div class="finish"><b>خلصت درس ' + LWHO[me] + '</b><span class="score"></span></div></div>'
+    + '<div class="lnav"><button class="pv">السابق</button><button class="nx">التالي</button></div></section>';
+}
+function wireLesson(L) {
+  const root = document.getElementById('v-' + L.id), stages = [...root.querySelectorAll('.stage')], prog = root.querySelector('.prog');
+  const key = 'pv-' + L.id + '-stage';
+  const get = () => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+  const set = v => { try { localStorage.setItem(key, v); } catch (e) {} };
+  const names = stageNames(L), last = names.length - 1, total = root.querySelectorAll('.quiz').length;
+  let score = 0, cur = Math.min(+(get() || 0), last);
+  root.querySelectorAll('.quiz').forEach(qz => qz.querySelector('.opts').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const opts = qz.querySelector('.opts'), btns = [...opts.children], right = +qz.dataset.right, i = btns.indexOf(b);
+    if (opts.classList.contains('answered')) return;
+    opts.classList.add('answered'); btns[right].classList.add('right');
+    if (i === right) score++; else b.classList.add('wrong');
+    const fb = qz.querySelector('.qfb'); fb.textContent = (i === right ? 'صح! ' : 'الجواب الصحيح: ' + btns[right].textContent + '. ') + qz.dataset.fb; fb.classList.add('on');
+    if (root.querySelectorAll('.opts.answered').length === total) { root.querySelector('.score').textContent = 'جاوبت ' + score + ' من ' + total + ' أسئلة صح.'; root.querySelector('.finish').classList.add('on'); }
+  }));
+  const pv = root.querySelector('.pv'), nx = root.querySelector('.nx');
+  const go = (n, scroll) => {
+    cur = n; set(n);
+    stages.forEach((s, i) => s.classList.toggle('on', i === n));
+    prog.style.gridTemplateColumns = 'repeat(' + names.length + ',minmax(0,1fr))';
+    prog.innerHTML = names.map((nm, i) => '<button data-i="' + i + '" class="' + (i < n ? 'done' : i === n ? 'on' : '') + '"' + (i === n ? ' aria-current="step"' : '') + '><i></i><span>' + (i + 1) + '. ' + nm + '</span></button>').join('');
+    pv.hidden = n === 0; nx.hidden = n === last; nx.textContent = 'التالي: ' + names[Math.min(n + 1, last)];
+    if (scroll) root.scrollIntoView({behavior: 'smooth', block: 'start'});
+  };
+  prog.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i, true); });
+  nx.addEventListener('click', () => go(Math.min(cur + 1, last), true));
+  pv.addEventListener('click', () => go(Math.max(cur - 1, 0), true));
+  go(cur, false);
+  if (L.wire) L.wire(root);
+}
+LESSONS.push({
+id:'member-1', o:1, title:'الواجهات (Frontend)', dur:25,
+lead:'أنت <b>الشاشة اللي يشوفها المناوب</b>: كل شيء يشوفه أو يضغطه في المتصفح من شغلك. البث المباشر، وبطاقات التنبيهات، وأزرار التأكيد والرفض، وصفحات الأرشيف والسجل والإحصائيات والنماذج. أنت ما تحفظ شيء ولا تقرر شيء: تسأل الخادم، وتعرض الرد بشكل واضح، وترسل ضغطات المناوب.',
+story:[
+ [0,'الكاميرا تصوّر الممر','الصور تدخل النظام صورة ورا صورة.',null],
+ [3,'النموذج يشوف شخصًا طاح','ويطلع حادثة سقوط.',null],
+ [2,'الخادم يحفظ التنبيه','في قاعدة البيانات، مع صورته ومقطعه.',null],
+ [1,'صفحتك تسأل الخادم كل ثانيتين: «فيه جديد؟»','الدالة refresh تطلب التنبيهات والإحصائيات والكاميرات، وتلقى التنبيه الجديد.','dashboard/static/index.html'],
+ [1,'تعرض التنبيه للمناوب','إشعار وصوت، وبطاقة فيها صورة الحادثة ومقطعها، ونسبة الثقة، والأسباب، وزرّا «تأكيد» و«إنذار كاذب».','index.html · pv.css · locales/ar.json'],
+ [1,'المناوب يضغط «تأكيد»، وصفحتك ترسل الضغطة','ترسل رقم الموظف ورمز الجلسة مع القرار. وإذا رد الخادم 401 ترجع شاشة الدخول.','index.html'],
+ [2,'الخادم يتحقق ويحفظ القرار','ويكتبه في السجل.',null]],
+yes:['شكل الصفحة وألوانها وخطوطها','البث المباشر وبطاقات التنبيهات والتفاصيل','الأزرار ونوافذ الدخول والحذف','النصوص بالعربي والإنجليزي'],
+no:['حفظ البيانات والصلاحيات (العضو 2)','اكتشاف الحوادث (العضو 3)','المربعات المرسومة على الفيديو نفسه (العضو 3)'],
+quiz:[
+ {q:'المناوب ضغط «تأكيد». مين اللي يحفظ القرار في قاعدة البيانات؟',a:['صفحتك','الخادم (العضو 2)','النموذج (العضو 3)'],r:1,fb:'صفحتك ترسل الضغطة بس، والخادم هو اللي يتحقق ويحفظ.'},
+ {q:'تبي تغيّر لون زر «تأكيد». أي ملف تفتح؟',a:['dashboard/static/pv.css','locales/ar.json','core/i18n.py'],r:0,fb:'الألوان والأشكال كلها في pv.css.'},
+ {q:'المناوب ضغط زرًا، والخادم رد 401. وش تسوي صفحتك؟',a:['تعيد المحاولة','ترجع شاشة الدخول','ما تسوي شيء'],r:1,fb:'401 يعني الجلسة انتهت أو غير صالحة، فالصفحة تمسح بيانات الموظف وتطلع شاشة الدخول.'},
+ {q:'كيف تعرف صفحتك إن فيه تنبيه جديد؟',a:['الخادم يرسل لها بنفسه','تسأل الخادم كل ثانيتين وتقارن','المناوب يضغط تحديث'],r:1,fb:'refresh تشتغل كل ثانيتين (setInterval)، وتقارن الأرقام بالأرقام اللي تعرفها S.known.'}],
+langs:{
+ lead:'قبل ما تقرأ كودك، اعرف أدواتك. الواجهة تنكتب بأربع لغات، كل وحدة لها شغلة: <b>HTML</b> تبني أجزاء الصفحة، و <b>CSS</b> تعطيها شكلها، و <b>JavaScript</b> تشغّلها، و <b>JSON</b> تحمل الكلمات والبيانات. وفوقها مكتبة جاهزة اسمها <b>Bulma</b>.',
+ items:[
+  {name:'HTML', main:true, what:'لغة «الهيكل»: تقول وش موجود في الصفحة. زر، أو خانة كتابة، أو قسم. كل عنصر يبدأ بوسم وينتهي بوسم، مثل وسم الزر button.',
+   where:[['dashboard/static/index.html','السطور 1 إلى 147: الهيكل كله']], file:'index.html', start:137,
+   code:'<div class="control"><input class="input is-medium idf" id="staffInput" inputmode="numeric" placeholder="0000"></div></div>',
+   notes:[['<input>','خانة كتابة: هنا يكتب المناوب رقمه الوظيفي.'],['id="staffInput"','اسم الخانة. JavaScript يلقاها بهذا الاسم.'],['inputmode="numeric"','في الجوال تطلع لوحة أرقام.'],['placeholder="0000"','النص الباهت داخل الخانة قبل الكتابة.'],['class="input is-medium"','شكلها جاي من Bulma: خانة بحجم متوسط.']]},
+  {name:'CSS', main:true, what:'لغة «الشكل»: الألوان، والخطوط، والمسافات، وترتيب الأجزاء. تكتب اسم العنصر، وبعده وش شكله.',
+   where:[['dashboard/static/pv.css','325 سطرًا كلها CSS'],['dashboard/static/vendor/bulma.min.css','مكتبة Bulma (جاهزة، ما تعدّلها)']], file:'pv.css', start:26,
+   code:'  --fight: #e11d48; --fall: #d97706; --zone: #7c3aed; --ok: #059669;',
+   notes:[['--fight','متغير لون المشاجرة: أحمر.'],['--fall','لون السقوط: برتقالي.'],['--zone','لون المنطقة المحظورة: بنفسجي.'],['--ok','لون «كل شيء سليم»: أخضر.'],['#e11d48','رمز اللون. تغيّره هنا، فيتغير اللون في الصفحة كلها.']]},
+  {name:'Bulma', main:false, what:'مكتبة CSS جاهزة. بدل ما نكتب شكل الأزرار والأعمدة من الصفر، نكتب أسماء جاهزة في class، مثل button و is-primary. والملف داخل المشروع، فتشتغل الصفحة بدون إنترنت.',
+   where:[['dashboard/static/index.html','السطر 10: هنا تنحمّل المكتبة في الصفحة'],['dashboard/static/vendor/bulma.min.css','المكتبة نفسها، الإصدار 1.0.4'],['dashboard/static/pv.css','أسلوب P.V فوق Bulma (السطر 1: on top of Bulma 1.0.4)']], file:'index.html', start:141,
+   code:'    <button class="button is-primary is-medium is-fullwidth" type="submit" data-i18n="ui.login.start"></button>',
+   notes:[['button','من Bulma: شكل زر جاهز.'],['is-primary','لون الزر الأساسي.'],['is-fullwidth','الزر يملأ العرض كله.'],['data-i18n','الكلمة اللي تنكتب على الزر تجي من ملف اللغة (شوف JSON تحت).']]},
+  {name:'JavaScript', main:true, what:'لغة «التشغيل»: تخلي الصفحة حية. تسأل الخادم، وتعرض التنبيهات، وترد على ضغطات المناوب. كلها داخل وسم script في نفس ملف index.html.',
+   where:[['dashboard/static/index.html','السطور 148 إلى 648: داخل وسم script']], file:'index.html', start:643,
+   code:'  await refresh();\n  setInterval(refresh, 2000);',
+   notes:[['643','شغّل refresh مرة على طول أول ما تفتح الصفحة. await تعني: انتظر لين يخلص.'],['644','setInterval: كرر refresh كل 2000 جزء من الثانية، يعني كل ثانيتين.']]},
+  {name:'JSON', main:true, what:'طريقة لكتابة البيانات: مفتاح وقيمته بين علامتي تنصيص. نستخدمها لملفات الكلمات، والخادم يرد على الصفحة بها.',
+   where:[['locales/ar.json','الكلمات العربية (263 سطرًا)'],['locales/en.json','نفس الكلمات بالإنجليزي']], file:'ar.json', start:154,
+   code:'  "ui.confirm": "تأكيد وإرسال فريق",',
+   notes:[['"ui.confirm"','المفتاح: الاسم اللي يستخدمه الكود.'],['"تأكيد وإرسال فريق"','القيمة: الكلمة اللي تطلع للمناوب على الزر. وفي en.json نفس المفتاح قيمته Confirm and send a team.']]},
+  {name:'Python', main:false, what:'لغة الخادم والنظام كله. أنت تحتاجها في ملف واحد صغير بس: core/i18n.py، اللي يختار اللغة ويعطي صفحتك كلماتها.',
+   where:[['core/i18n.py','64 سطرًا']], file:'i18n.py', start:40,
+   code:'    text = _words(_lang).get(key) or _words("en").get(key) or key',
+   notes:[['_words(_lang)','كلمات اللغة المختارة (العربي).'],['.get(key)','دوّر على المفتاح.'],['or','ما لقيته؟ جرّب اللي بعده: الإنجليزي، ثم المفتاح نفسه.']]}],
+ quiz:{q:'تبي تغيّر الكلمة المكتوبة على زر «تأكيد وإرسال فريق». وين تعدّلها؟',a:['index.html (HTML)','locales/ar.json (JSON)','pv.css (CSS)'],r:1,fb:'الكلمات كلها في ملفات اللغة: ui.confirm في السطر 154 من locales/ar.json.'}},
+files:[
+ ['dashboard/static/index.html','الصفحة كلها: الشكل (HTML) والتشغيل (JavaScript). 650 سطرًا.','k'],
+ ['dashboard/static/pv.css','الألوان والخطوط والشكل، فوق مكتبة Bulma. والوضع الفاتح والداكن.','k'],
+ ['locales/ar.json','كل الكلمات العربية في الصفحة والنظام. 263 سطرًا.','k'],
+ ['locales/en.json','نفس الكلمات بالإنجليزي.','r'],
+ ['core/i18n.py','يختار اللغة من الإعدادات، ويعطي الصفحة كلماتها.','r']],
+filesNote:'في المجلد بعد: dashboard/static/vendor/bulma.min.css (مكتبة Bulma جاهزة) و dashboard/static/fonts (خط الأرقام). هذي مكتبات جاهزة، ما كتبناها، فما تنحسب من ملفاتك.',
+keys:[
+ ['الصفحة تسأل، ما تحفظ','كل ثانيتين تطلب من الخادم التنبيهات والإحصائيات والكاميرات (polling)، وتعرض الرد. البيانات كلها عند الخادم.','The page asks the server every two seconds and shows the answer.'],
+ ['كل ضغطة معها هوية المناوب','كل زر يرسل رقم الموظف ورمز الجلسة. إذا رد الخادم 401 ترجع شاشة الدخول، وإذا 403 يطلع إشعار «غير مسموح».','Every button sends the staff ID and the session token.'],
+ ['التنبيه الجديد ما يفوت المناوب','إشعار، وصوت مختلف لكل نوع، ولون لكل نوع: أحمر للمشاجرة، وبرتقالي للسقوط، وبنفسجي للمنطقة.','A new alert shows a message, plays a sound, and has a color for each type.'],
+ ['اللغة من ملفات، مو من الكود','كل النصوص في locales. تغيّر لغة الشاشة كاملة من الإعدادات بدون ما تلمس الكود.','All words come from the locales files, so we can change the language without changing the code.'],
+ ['حماية من النصوص الخبيثة','أي نص يجي من الخادم، مثل ملاحظة المناوب، يمر على esc() قبل ما ينعرض، فما أحد يقدر يدسّ كودًا في الصفحة.','We escape all text before we show it, so no one can inject code.']],
+code:[
+ {f:'dashboard/static/index.html', sub:'650 سطرًا: الصفحة كاملة', p:['dashboard/static/index.html'], ln:{"<aside class=\"rail\">": 20, "#page-live": 37, "#page-alerts": 57, "#page-models / #page-archive / #page-audit / #page-stats": 66, "#delModal": 115, "#login": 130, "T() / applyWords()": 152, "esc()": 161, "ICON / ic()": 162, "CATS / CAT / fmtT / fmtTs / isToday / dayOf / pct / ago": 173, "scoreOf / aiLabel / aiReasons / gaugeSvg / aiBlock": 187, "S": 212, "can() / saveStaff()": 215, "api()": 218, "post()": 219, "PAGES / go()": 229, "setTheme()": 244, "paintSound() / beep()": 247, "tick()": 260, "showLogin()": 264, "loginForm.onsubmit": 270, "endShift / paintDuty()": 284, "review() / archive() / restoreDeleted()": 295, "openDelete() / closeDelete() / delOk": 309, "bulkArchive": 331, "selectAlert() / [data-act]": 335, "renderLive()": 348, "renderHours()": 411, "statusOf() / alertCard()": 422, "renderAlerts() / renderDetail() / loadTrail()": 433, "loadModels() / ring() / renderModels()": 482, "loadArchive() / renderArchive()": 512, "EV / evMeta / evDesc / who / auditQuery / loadAudit / renderAudit": 522, "renderStats()": 578, "toast() / alertToast()": 591, "render()": 605, "refresh()": 614, "(async () => { ... })()": 625}, rows:[
+  'الهيكل: HTML',
+  ['<aside class="rail">','القائمة الجانبية: أزرار الصفحات الست، وزر الصوت، وزر الوضع الفاتح والداكن، ورقم المناوب.'],
+  ['#page-live','الصفحة الرئيسية: الأرقام السريعة، والكاميرات، وخط الساعات، و«التنبيه التالي».'],
+  ['#page-alerts','بطاقات التنبيهات، والتفاصيل على الجنب.'],
+  ['#page-models / #page-archive / #page-audit / #page-stats','صفحات النماذج، والأرشيف، والسجل والمحذوفات، والإحصائيات.'],
+  ['#delModal','نافذة الحذف: أسباب جاهزة، وخانة السبب، ورقم المناوب.'],
+  ['#login','شاشة بدء المناوبة: الرقم والرمز السري.'],
+  'أدوات عامة: JavaScript',
+  ['T() / applyWords()','T تجيب الكلمة باللغة المختارة. و applyWords تعبّي كل عنصر فيه data-i18n بكلمته.'],
+  ['esc()','يحوّل الرموز الخطرة مثل < و > إلى نص عادي، عشان ما ينفذ كود غريب.'],
+  ['ICON / ic()','الأيقونات كرسومات SVG.'],
+  ['CATS / CAT / fmtT / fmtTs / isToday / dayOf / pct / ago','أسماء الأنواع، وتنسيق الوقت والتاريخ والنسبة، و«قبل كم دقيقة».'],
+  ['scoreOf / aiLabel / aiReasons / gaugeSvg / aiBlock','نسبة الثقة، ومين قرر (النموذج أو الحركة)، والأسباب، والدائرة اللي تبيّن النسبة.'],
+  ['S','حالة الصفحة كلها: الصفحة الحالية، والتنبيهات، والموظف، والتنبيه المختار، والصوت...'],
+  ['can() / saveStaff()','هل الموظف مسموح له بأمر؟ وحفظ بيانات الموظف في المتصفح.'],
+  ['api()','يطلب بيانات من الخادم (GET).'],
+  ['post()','يرسل ضغطة للخادم، ويتصرف حسب الرد.',
+`body: JSON.stringify({ staff_id: S.staff && S.staff.id, token: S.staff && S.staff.token, ...b }) });
+const d = await r.json().catch(() => ({}));
+if (r.status === 401) { S.staff = null; saveStaff(); paintDuty(); showLogin(d.error); throw new Error("auth"); }
+if (r.status === 403 || r.status === 400) { toast(d.error || T("ui.not_allowed"), "fight"); throw new Error("refused"); }
+return d;`,
+   [['1','يضيف لكل طلب رقم الموظف ورمز الجلسة تلقائيًا، مع بيانات الزر.'],['2','يقرأ رد الخادم. لو ما كان JSON، ياخذ قاموسًا فارغًا بدل ما يطيح.'],['3','401: الجلسة انتهت. يمسح الموظف ويطلع شاشة الدخول.'],['4','403 أو 400: ممنوع أو طلب غلط. يطلع إشعار أحمر بالسبب.'],['5','نجح: يرجّع الرد.']],
+   'كل الأزرار تمر من هنا. فمرة وحدة كتبنا: «أرسل هويتك مع كل ضغطة، وإذا الخادم رفض، اعرض السبب.»'],
+  'الصفحات والإعدادات: JavaScript',
+  ['PAGES / go()','يبدّل بين الصفحات الست، ويحمّل بيانات الصفحة.'],
+  ['setTheme()','الوضع الفاتح أو الداكن، ويحفظ اختيارك.'],
+  ['paintSound() / beep()','زر الصوت، والنغمة: مشاجرة 3 نغمات، وسقوط نغمتين، ومنطقة نغمة وحدة.'],
+  ['tick()','الساعة على الشاشة، كل ثانية.'],
+  'المناوبة: JavaScript',
+  ['showLogin()','يطلع شاشة الدخول. ويخفي خانة الرمز إذا النظام ما يستخدم رموزًا.'],
+  ['loginForm.onsubmit','يرسل الرقم والرمز للخادم، ويحفظ رمز الجلسة.',
+`r = await fetch("/api/session/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ staff_id: id, pin }) });
+if (!r.ok) { $("loginErr").textContent = d.error || T("ui.login.failed"); $("pinInput").value = ""; return; }
+S.staff = { ...d.staff, token: d.token }; saveStaff();`,
+   [['1','يرسل الرقم والرمز لرابط بدء المناوبة عند العضو 2.'],['2','إذا رفض الخادم: يكتب السبب تحت الخانة، ويمسح الرمز.'],['3','إذا نجح: يحفظ بيانات الموظف ورمز الجلسة. ومن هنا كل ضغطة ترسله.']],
+   'الدخول مرة وحدة في بداية الدوام. الخادم يعطي «بطاقة» (token)، والصفحة تحفظها وترسلها مع كل زر.'],
+  ['endShift / paintDuty()','إنهاء المناوبة، وكتابة رقم المناوب فوق.'],
+  'الأزرار: JavaScript',
+  ['review() / archive() / restoreDeleted()','ترسل: تأكيد أو إنذار كاذب، أرشفة، استرجاع. وبعدها تحدّث الشاشة.'],
+  ['openDelete() / closeDelete() / delOk','نافذة الحذف. ما ترسل إلا إذا السبب 3 أحرف أو أكثر.'],
+  ['bulkArchive','يؤرشف كل الإنذارات الكاذبة مرة وحدة.'],
+  ['selectAlert() / [data-act]','ضغطة على أي زر فيه data-act تروح للدالة المناسبة.'],
+  'العرض: JavaScript',
+  ['renderLive()','الصفحة الرئيسية: الأرقام، والكاميرات مع البث، و«التنبيه التالي» بزريه.'],
+  ['renderHours()','خط التنبيهات لكل ساعة، ملون حسب النوع.'],
+  ['statusOf() / alertCard()','حالة التنبيه ولونها، وبطاقة التنبيه.'],
+  ['renderAlerts() / renderDetail() / loadTrail()','قائمة التنبيهات، والتفاصيل: المقطع، والأسباب، والأزرار، والملاحظة، وتاريخ كل ما صار على التنبيه.'],
+  ['loadModels() / ring() / renderModels()','صفحة النماذج: هل النموذج شغال، ونتائجه في دوائر.'],
+  ['loadArchive() / renderArchive()','صفحة الأرشيف.'],
+  ['EV / evMeta / evDesc / who / auditQuery / loadAudit / renderAudit','صفحة السجل: كل حدث بلونه ووصفه، والبحث، والمحذوفات، وزر التصدير.'],
+  ['renderStats()','صفحة الإحصائيات: الأرقام، والساعات، والدقة لكل نوع، ولكل كاميرا.'],
+  ['toast() / alertToast()','الإشعارات الصغيرة. وإشعار التنبيه الجديد تضغطه فيفتح التنبيه.'],
+  'التحديث: JavaScript',
+  ['render()','يرسم الصفحة الحالية بس.'],
+  ['refresh()','قلب الصفحة: يسأل الخادم ويلقى الجديد.',
+`const [alerts, stats, cams] = await Promise.all([api("/api/alerts?limit=300"), api("/api/stats"), api("/api/cameras")]);
+const fresh = alerts.filter((a) => !S.known.has(a.id)); fresh.forEach((a) => S.known.add(a.id));
+S.alerts = alerts; S.stats = stats; S.cams = cams;
+if (!S.first && fresh.length) { fresh.slice(0, 3).forEach(alertToast); if (S.sound) beep(fresh[0].category); }`,
+   [['1','يطلب ثلاث أشياء مع بعض: التنبيهات، والإحصائيات، والكاميرات.'],['2','الجديد = التنبيهات اللي رقمها مو في S.known. ويضيفها للمعروفة.'],['3','يحفظ الرد في حالة الصفحة.'],['4','إذا فيه جديد: إشعار لأول 3، وصوت حسب نوع أول واحد. (ما ينبّه أول مرة تفتح الصفحة.)']],
+   'كل ثانيتين: «عطني كل شيء.» وبعدين يقارن بالأرقام اللي يعرفها، فيعرف وش الجديد وينبّه عليه.'],
+  ['(async () => { ... })()','التشغيل أول ما تفتح الصفحة: يجيب الكلمات واللغة، والإعدادات، ويتأكد من الجلسة، ثم يشغّل refresh كل ثانيتين، والأرشيف والسجل والنماذج كل 8 ثوانٍ.']]},
+ {f:'dashboard/static/pv.css', sub:'325 سطرًا بلغة CSS: الشكل', p:['dashboard/static/pv.css'], ln:{':root':12,'[data-theme=dark]':30,'.glass / .nav / .page':63,'.login / .modal / .toast':278}, rows:[
+  [':root','متغيرات Bulma وألوان P.V: سماوي للذكاء الاصطناعي، وأحمر للمشاجرة، وبرتقالي للسقوط، وبنفسجي للمنطقة.'],
+  ['[data-theme=dark]','نفس الألوان للوضع الداكن.'],
+  ['.glass / .nav / .page','الخلفية الزجاجية للبطاقات، والقائمة الجانبية، والصفحات.'],
+  ['.cam / .cards / .detail / .timeline','شكل الكاميرات، وبطاقات التنبيهات، والتفاصيل، وخط الساعات.'],
+  ['.login / .modal / .toast','شاشة الدخول، ونافذة الحذف، والإشعارات.'],
+  ['@media','ترتيب الصفحة على الشاشات الصغيرة.']]},
+ {f:'locales/ar.json + locales/en.json', sub:'263 سطرًا بلغة JSON لكل لغة', p:['locales/ar.json','locales/en.json'], rows:[
+  ['ui.*','كلمات الشاشة: القوائم، والأزرار، والرسائل.'],
+  ['event.* / category.* / status.*','أسماء الحوادث والأنواع والحالات.'],
+  ['reason.*','أسباب التنبيه بكلام واضح، مثل «قريبين جدًا».'],
+  ['err.*','رسائل الخطأ اللي يرسلها الخادم، مثل «الرمز السري غير صحيح».'],
+  ['audit.* / action.*','كلمات السجل.'],
+  ['model.* / rep.* / eval.*','نصوص صفحة النماذج، وتقارير التدريب والتقييم.'],
+  ['app.* / role.* / csv.* / camera.* / label.* / zone.*','اسم النظام، وأسماء الأدوار، وعناوين ملف التصدير، وكلمات صغيرة ثانية.']]},
+ {f:'core/i18n.py', sub:'64 سطرًا بلغة Python: اللغة', p:['core/i18n.py'], ln:{'set_language() / language() / direction()':17,'_words()':31,'t()':38,'all_words()':44,'TextMap':49}, rows:[
+  ['set_language() / language() / direction()','يختار اللغة من الإعدادات. واتجاه الصفحة: يمين لليسار للعربي.'],
+  ['_words()','يقرأ ملف اللغة مرة وحدة ويحفظه.'],
+  ['t()','يرجّع النص لمفتاح. وإذا ناقص في العربي، ياخذ الإنجليزي.',
+`text = _words(_lang).get(key) or _words("en").get(key) or key
+return text.format(**values) if values else text`,
+   [['1','يدور على الكلمة في اللغة المختارة. ما لقاها؟ في الإنجليزي. ما لقاها؟ يرجّع المفتاح نفسه.'],['2','يعبّي القيم داخل النص، مثل {s} ثوانٍ.']],
+   'الكود ما فيه ولا كلمة عربية: فيه مفاتيح بس، مثل t("event.fall"). والكلمات نفسها في ملفات اللغة.'],
+  ['all_words()','كل الكلمات للصفحة، يرسلها الخادم في /api/i18n.'],
+  ['TextMap','قاموس صغير يعطي الكلمة وقت ما تطلبها، باللغة الحالية.']]}
+],
+qa:[
+ {qe:'What does the frontend do in your system?',qa:'ماذا تفعل الواجهة في نظامكم؟',ae:'It is the page the operator uses. It shows the live video and the alerts, and it sends the operator\'s decisions to the server.',aa:'هي الصفحة التي يستخدمها المناوب: تعرض البث والتنبيهات، وترسل قرارات المناوب للخادم.'},
+ {qe:'How does the page know about a new alert?',qa:'كيف تعرف الصفحة بوجود تنبيه جديد؟',ae:'It asks the server every two seconds. It compares the alert IDs with the IDs it knows, and shows a message and a sound for new ones.',aa:'تسأل الخادم كل ثانيتين، وتقارن أرقام التنبيهات بالأرقام التي تعرفها، وتعرض إشعارًا وصوتًا للجديد.'},
+ {qe:'What happens if the session ends while the operator is working?',qa:'ماذا يحدث إذا انتهت الجلسة والمناوب يعمل؟',ae:'The server answers 401. The page clears the staff data and shows the login screen again.',aa:'يرد الخادم بـ 401، فتمسح الصفحة بيانات الموظف وتعرض شاشة الدخول مرة أخرى.'},
+ {qe:'Why do you use different colors and sounds?',qa:'لماذا تستخدمون ألوانًا وأصواتًا مختلفة؟',ae:'So the operator knows the alert type in one second: red for fights, orange for falls, and purple for restricted zones.',aa:'حتى يعرف المناوب نوع التنبيه في ثانية: أحمر للمشاجرة، وبرتقالي للسقوط، وبنفسجي للمنطقة المحظورة.'},
+ {qe:'How can you change the page language?',qa:'كيف تغيرون لغة الصفحة؟',ae:'We change one line in the settings file. All words are in the locales files, not in the code.',aa:'نغير سطرًا واحدًا في ملف الإعدادات، لأن كل الكلمات في ملفات اللغة وليست في الكود.'},
+ {qe:'How do you protect the page from bad text?',qa:'كيف تحمون الصفحة من النصوص الضارة؟',ae:'Before we show any text from the server, we escape it. So no one can add code to the page with a note.',aa:'قبل عرض أي نص من الخادم نحوّل رموزه لنص عادي، فلا أحد يقدر يضيف كودًا للصفحة عبر ملاحظة.'},
+ {qe:'Why does the delete window ask for a reason?',qa:'لماذا تطلب نافذة الحذف سببًا؟',ae:'Every delete must have a reason in the audit log. The page checks it first, and the server checks it again.',aa:'كل حذف يجب أن يكون له سبب في السجل، والصفحة تتحقق منه أولًا ثم الخادم يتحقق مرة ثانية.'},
+ {qe:'What library did you use for the design?',qa:'ما المكتبة التي استخدمتموها للتصميم؟',ae:'Bulma for the base, like columns and buttons. Our own CSS file adds the P.V look and the dark mode.',aa:'Bulma للأساس مثل الأعمدة والأزرار، وملف CSS خاص بنا يضيف شكل P.V والوضع الداكن.'}]
+});
+LESSONS.push({
+"id": "member-2",
+"o": 2,
+"title": "الباك اند (Backend)",
+"dur": 25,
+"lead": "أنت <b>الخادم (Backend)</b>: البرنامج اللي يشتغل في الخلفية بين النموذج والشاشة. المناوب ما يشوفك، لكن كل شيء يمر عليك: أنت اللي تحفظ التنبيهات، وتعطيها للشاشة، وتقرر مين يقدر يضغط الأزرار، وتكتب كل شيء في السجل.",
+"story": [
+[
+0,
+"الكاميرا تصوّر الممر",
+"الصور تدخل النظام صورة ورا صورة.",
+null
+],
+[
+3,
+"النموذج يشوف شخصًا طاح",
+"يطلع «حادثة»: النوع سقوط، والنسبة 91%، والشخص رقم 7.",
+null
+],
+[
+2,
+"تستلم الحادثة وتحفظها",
+"تتأكد إنها مو تكرار لنفس الحادثة، وتحفظها تنبيهًا في قاعدة البيانات مع صورتها، وتسجّل مقطعًا: 5 ثوانٍ قبلها و 5 بعدها.",
+"alerts/manager.py · storage/local.py"
+],
+[
+2,
+"توصل التنبيه للشاشة",
+"الشاشة تسألك كل ثانيتين: «فيه جديد؟» وأنت ترد بالتنبيه.",
+"dashboard/app.py"
+],
+[
+1,
+"الشاشة تعرضه للمناوب",
+"بصورته ومقطعه وسببه، وتحته زرّا «تأكيد» و«إنذار كاذب».",
+null
+],
+[
+2,
+"المناوب يضغط «تأكيد»، وأنت تتحقق وتحفظ",
+"تسأل: هل هو مسجّل دخول؟ وهل دوره يسمح؟ إذا نعم تحفظ قراره، وتكتب في السجل: مين، ومتى، ومن وش إلى وش.",
+"dashboard/app.py · core/staff.py"
+]
+],
+"yes": [
+"حفظ التنبيهات وصورها ومقاطعها",
+"روابط الـ API اللي تسألها الشاشة",
+"الدخول بالرمز السري والصلاحيات",
+"السجل اللي ما ينعدل"
+],
+"no": [
+"اكتشاف السقوط والمشاجرة (العضو 3)",
+"شكل الشاشة وأزرارها (العضو 1)",
+"تدريب النماذج (العضو 4)"
+],
+"quiz": [
+{
+"q": "مين اللي يكتشف إن شخصًا طاح؟",
+"a": [
+"الخادم (أنت)",
+"النموذج (العضو 3)",
+"الشاشة (العضو 1)"
+],
+"r": 1,
+"fb": "النموذج يكتشف، وأنت تستلم منه وتحفظ وتوصل."
+},
+{
+"q": "وين ينحفظ التنبيه وصورته؟",
+"a": [
+"core/staff.py",
+"storage/local.py",
+"alerts/clips.py"
+],
+"r": 1,
+"fb": "storage/local.py هو قاعدة البيانات: فيه التنبيهات والسجل."
+},
+{
+"q": "مناوب كتب رمزه السري غلط 5 مرات في دقيقة. وش يصير؟",
+"a": [
+"يدخل عادي",
+"يُقفل رقمه دقيقة، وتنكتب المحاولات في السجل",
+"يُحذف من النظام"
+],
+"r": 1,
+"fb": "بعد 5 أخطاء في دقيقة يُقفل الرقم دقيقة، وكل محاولة خاطئة تنكتب في السجل."
+},
+{
+"q": "مناوب عادي ضغط «استرجاع» لتنبيه محذوف. وش يرد الخادم؟",
+"a": [
+"401: سجّل دخولك",
+"403: هذا للمشرف فقط",
+"يسترجعه عادي"
+],
+"r": 1,
+"fb": "الحذف مسموح للمناوب والمشرف مع كتابة سبب، لكن الاسترجاع للمشرف فقط، فيرد الخادم 403."
+}
+],
+"files": [
+[
+"dashboard/app.py",
+"الخادم نفسه: كل الروابط اللي تكلّمها الشاشة، والدخول، والبث المباشر.",
+"k"
+],
+[
+"core/staff.py",
+"الموظفين، والرمز السري، ومين يحق له وش.",
+"k"
+],
+[
+"storage/local.py",
+"قاعدة البيانات: التنبيهات والسجل، والصور والمقاطع في مجلد data.",
+"k"
+],
+[
+"alerts/manager.py",
+"يستلم الحادثة من النموذج ويحوّلها تنبيهًا محفوظًا.",
+"k"
+],
+[
+"config/staff.yaml",
+"قائمة الموظفين: الرقم، والدور، والرمز، والصلاحيات.",
+"k"
+],
+[
+"alerts/clips.py",
+"يسجّل مقطعًا قصيرًا قبل الحادثة وبعدها.",
+"r"
+],
+[
+"core/audit.py",
+"يكتب سطر السجل بكلام مفهوم، ويصدّره CSV.",
+"r"
+],
+[
+"storage/base.py",
+"القالب اللي يمشي عليه أي تخزين، وحساب الإحصائيات.",
+"r"
+],
+[
+"storage/memory.py + supabase_store.py + __init__.py",
+"تخزين بديل: في الذاكرة للاختبارات، و Supabase للسحابة.",
+"r"
+],
+[
+"docs/supabase_setup.md",
+"دليل تشغيل التخزين السحابي (اختياري).",
+"r"
+],
+[
+"dashboard/models_info.py",
+"يقرأ نتائج النماذج لصفحة النماذج.",
+"r"
+],
+[
+"tools/export_learning.py + reset_data.py",
+"أداتان: تصدير قرارات المناوب للتدريب، وتصفير بيانات التجربة.",
+"r"
+],
+[
+"tests/test_audit.py + test_archive_learning.py",
+"10 اختبارات لشغلك. تشغّلها بـ python -m pytest.",
+"r"
+]
+],
+"keys": [
+[
+"قبل أي ضغطة: هل أنت مسجّل؟ وهل دورك يسمح؟",
+"غير مسجّل يرجع له 401. مسجّل بس دوره ما يسمح يرجع له 403.",
+"Before any action, the server checks two things: are you logged in, and does your role allow it?"
+],
+[
+"الرمز السري محمي من التخمين",
+"5 أخطاء في دقيقة تقفل الرقم دقيقة، وكل محاولة خاطئة تنكتب في السجل.",
+"After five wrong PINs in one minute, the ID is locked for one minute."
+],
+[
+"السجل ما ينعدل ولا ينحذف",
+"قاعدة البيانات نفسها ترفض أي تعديل أو حذف على جدول السجل.",
+"The audit log is append-only. The database stops any change or delete."
+],
+[
+"الحذف ما يمسح شيئًا فعلًا",
+"التنبيه يختفي من الشاشة ويبقى في قاعدة البيانات والسجل. الحذف يحتاج سببًا، والاسترجاع للمشرف فقط.",
+"Delete only hides the alert. It needs a reason, and only a supervisor can restore it."
+],
+[
+"يشتغل بدون إنترنت",
+"SQLite داخل جهاز المنشأة، فلا تطلع أي بيانات برا.",
+"SQLite runs inside the PC, so no data leaves the building."
+]
+],
+"code": [
+{
+"f": "dashboard/app.py",
+"sub": "370 سطر: الخادم نفسه",
+"p": [
+"dashboard/app.py"
+],
+"rows": [
+"تجهيز الخادم",
+[
+"create_app()",
+"تبني الخادم. كل الدوال اللي تحت موجودة داخلها."
+],
+[
+"_body()",
+"تقرأ الطلب (JSON). لو كان خربان ترجع قاموسًا فارغًا بدل ما يطيح الخادم."
+],
+[
+"_log()",
+"تكتب سطرًا في السجل: مين سوّى وش، وعلى أي تنبيه."
+],
+[
+"routes = [...]",
+"جدول يربط كل رابط بالدالة اللي تخدمه، مثل: /api/alerts ← alerts()."
+],
+[
+"Mount(\"/static\") / Mount(\"/media\")",
+"يخدم ملفات الواجهة، وصور ومقاطع التنبيهات."
+],
+[
+"run_dashboard()",
+"تشغّل الخادم على المنفذ 8000."
+],
+"الدخول والخروج",
+[
+"session_start()",
+"بدء المناوبة: يتحقق من الرقم والرمز، ويعطي «رمز جلسة».",
+"recent = [t for t in fails.get(sid, []) if now - t < 60]\nif len(recent) >= 5:\n    return JSONResponse({\"error\": t(\"err.too_many\")}, 429)\nif not staff.check_pin(sid, body.get(\"pin\")):\n    fails[sid] = recent + [now]\n    await run_in_threadpool(storage.log_event, \"login_failed\", sid)\n    return JSONResponse({\"error\": t(\"err.wrong_pin\")}, 401)\nfails.pop(sid, None)\ntoken = secrets.token_urlsafe(24)\nsessions[token] = (sid, now)",
+[
+[
+"1",
+"يجمع أوقات المحاولات الخاطئة لهذا الرقم، ويبقي اللي صارت في آخر 60 ثانية بس."
+],
+[
+"2 و 3",
+"إذا كانت 5 أو أكثر: يرفض ويرد 429 (محاولات كثيرة). ما يشيك على الرمز أصلًا."
+],
+[
+"4",
+"يسأل check_pin: هل الرمز صحيح؟ كلمة not تعني: إذا كان خطأ، نفّذ الأسطر اللي تحته."
+],
+[
+"5",
+"يضيف وقت هذي المحاولة لقائمة الأخطاء."
+],
+[
+"6",
+"يكتب login_failed في السجل. run_in_threadpool تخلي الكتابة تصير في الخلفية، فما يعلق الخادم."
+],
+[
+"7",
+"يرد 401: الرمز غير صحيح."
+],
+[
+"8",
+"وصلنا هنا يعني الرمز صحيح: يمسح أخطاءه القديمة."
+],
+[
+"9",
+"يصنع رمز جلسة عشوائيًا طويلًا ما يمكن تخمينه."
+],
+[
+"10",
+"يحفظ في الذاكرة: هذا الرمز لهذا الموظف، ومعه الوقت."
+]
+],
+"مثل بوابة دخول: تشيك كم مرة غلطت، ثم تشيك رمزك. إذا صح، تعطيك بطاقة (token) تستخدمها طول الدوام بدل ما تكتب الرمز مع كل ضغطة."
+],
+[
+"session_check()",
+"الشاشة تسأل: هل رمز الجلسة حقي ما زال صالحًا؟"
+],
+[
+"session_end()",
+"إنهاء المناوبة: يحذف رمز الجلسة ويكتب «نهاية المناوبة» في السجل."
+],
+[
+"staff_info()",
+"يرجّع بيانات موظف: رقمه، ودوره، واسمه إن وُجد."
+],
+"الحارس",
+[
+"_auth()",
+"يمر عليه كل زر: هل أنت مسجّل؟ وهل دورك يسمح؟",
+"if staff.get(sid) is None or not _session_ok(sid, body.get(\"token\")):\n    return body, sid, JSONResponse({\"error\": t(\"err.login_required\")}, 401)\nif not staff.can(sid, action):\n    return body, sid, JSONResponse({\"error\": t(\"err.supervisor_only\")}, 403)\nreturn body, sid, None",
+[
+[
+"1",
+"شرطان بينهما or: الرقم غير موجود، أو رمز الجلسة غير صالح. أي واحد منهما يكفي للرفض."
+],
+[
+"2",
+"يرد 401: ما نعرفك، سجّل دخولك."
+],
+[
+"3",
+"can تسأل ملف staff.yaml: هل دور هذا الشخص يسمح بهذا الأمر؟"
+],
+[
+"4",
+"لا: يرد 403: نعرفك، بس هذا ممنوع عليك."
+],
+[
+"5",
+"None يعني ما فيه خطأ، فيكمل الزر شغله."
+]
+],
+"حارس الباب: أول يشوف بطاقتك (مسجّل أو لا)، بعدين يشوف رتبتك (مسموح لك أو لا)."
+],
+[
+"_session_ok()",
+"يتأكد إن رمز الجلسة موجود، ولنفس الشخص، وما مر عليه 12 ساعة بدون استخدام."
+],
+"أزرار المناوب",
+[
+"review()",
+"زر «تأكيد» أو «إنذار كاذب».",
+"status = body.get(\"status\")\nif status not in VALID_STATUS:\n    return JSONResponse({\"error\": t(\"err.bad_status\")}, 400)\ndef do():\n    prev = (storage.get_alert(aid) or {}).get(\"status\")\n    storage.review(aid, status, sid)\n    _log(\"review\", sid, aid, status=status, previous=prev)",
+[
+[
+"قبلها",
+"الطلب مر على الحارس _auth، فنعرف إنه مسجّل ومسموح له."
+],
+[
+"1",
+"يقرأ القرار اللي أرسلته الشاشة."
+],
+[
+"2 و 3",
+"هل هو واحد من الثلاثة المسموحة: confirmed أو false_alarm أو pending؟ لا: يرد 400 (طلب غلط)."
+],
+[
+"4",
+"يجمع شغل قاعدة البيانات في دالة صغيرة اسمها do، عشان تنفَّذ في الخلفية."
+],
+[
+"5",
+"يحفظ الحالة القديمة قبل التغيير."
+],
+[
+"6",
+"يحفظ الحالة الجديدة، ومين راجع، ومتى."
+],
+[
+"7",
+"يكتب في السجل: مين غيّر، ومن وش إلى وش."
+]
+],
+"المناوب يضغط «تأكيد»: الخادم يتأكد إن القرار من الخيارات المسموحة، ثم يحفظه ويكتبه في السجل مع الحالة القديمة."
+],
+[
+"delete()",
+"حذف تنبيه مع سبب، أو استرجاعه.",
+"if not staff.can(sid, \"delete\" if flag else \"restore\"):\n    return JSONResponse({\"error\": t(\"err.no_delete\" if flag else \"err.no_restore\")}, 403)\nreason = str(body.get(\"reason\", \"\")).strip()[:300]\nif flag and len(reason) < 3:\n    return JSONResponse({\"error\": t(\"err.reason_required\")}, 400)",
+[
+[
+"1",
+"flag يعني: حذف (True) أو استرجاع (False). يسأل: هل دورك يسمح بهذا؟"
+],
+[
+"2",
+"لا: يرد 403. الاسترجاع للمشرف فقط."
+],
+[
+"3",
+"يقرأ سبب الحذف، ويحذف المسافات، ويقصّه إلى 300 حرف."
+],
+[
+"4 و 5",
+"إذا كان حذفًا والسبب أقل من 3 أحرف: يرد 400، لازم تكتب السبب."
+]
+],
+"ما تقدر تحذف بدون ما تقول ليش، والسبب ينكتب في السجل للأبد. والتنبيه نفسه ما ينمسح (شوف delete في local.py)."
+],
+[
+"archive()",
+"أرشفة التنبيه أو إرجاعه من الأرشيف."
+],
+[
+"note()",
+"يحفظ ملاحظة المناوب على التنبيه، ويكتبها في السجل."
+],
+[
+"archive_false()",
+"يؤرشف كل الإنذارات الكاذبة مرة وحدة."
+],
+"روابط تقرأ منها الشاشة",
+[
+"index()",
+"يرجّع صفحة الواجهة index.html."
+],
+[
+"config()",
+"إعدادات تحتاجها الشاشة أول ما تفتح: العنوان، والأنواع، والأدوار، وهل الرمز مطلوب."
+],
+[
+"i18n()",
+"نصوص الواجهة بالعربي أو الإنجليزي."
+],
+[
+"cameras()",
+"قائمة الكاميرات وحالتها."
+],
+[
+"alerts()",
+"قائمة التنبيهات. الشاشة تطلبها كل ثانيتين."
+],
+[
+"alert()",
+"تفاصيل تنبيه واحد."
+],
+[
+"_event_filters()",
+"تقرأ فلاتر السجل من الرابط: التاريخ، والموظف، ونوع العملية."
+],
+[
+"events()",
+"صفحة السجل."
+],
+[
+"events_csv()",
+"تصدير السجل ملف CSV يفتح في Excel."
+],
+[
+"stats()",
+"أرقام صفحة الإحصائيات."
+],
+[
+"models()",
+"نتائج النماذج لصفحة النماذج (من models_info.py)."
+],
+[
+"stream()",
+"البث المباشر للكاميرا: صورة JPEG ورا صورة (MJPEG)."
+]
+]
+},
+{
+"f": "core/staff.py",
+"sub": "77 سطر: الموظفين والصلاحيات",
+"p": [
+"core/staff.py",
+"config/staff.yaml"
+],
+"rows": [
+[
+"__init__()",
+"يقرأ staff.yaml: الموظفين، وأدوارهم، ورموزهم، والصلاحيات. الرمز يبقى في الخادم وما يُرسل أبدًا."
+],
+[
+"open_mode",
+"إذا قائمة الموظفين فاضية: وضع تجربة، وأي رقم يدخل."
+],
+[
+"get()",
+"يرجّع بيانات الموظف، أو None إذا الرقم غير موجود."
+],
+[
+"uses_pins / requires_pin()",
+"هل النظام يستخدم رموزًا؟ وهل لهذا الموظف رمز؟"
+],
+[
+"check_pin()",
+"يقارن الرمز السري.",
+"return hmac.compare_digest(real.encode(), str(pin or \"\").strip().encode())",
+[
+[
+"real",
+"الرمز الصحيح المحفوظ لهذا الموظف."
+],
+[
+"pin",
+"الرمز اللي كتبه المستخدم. strip() تحذف المسافات، و encode() تحوّله بايتات."
+],
+[
+"compare_digest",
+"تقارن الاثنين بوقت ثابت، وترجّع True أو False."
+]
+],
+"المقارنة العادية تقف عند أول رقم غلط، فالمهاجم يقيس سرعة الرد ويعرف كم رقم صح عنده. compare_digest تاخذ نفس الوقت دائمًا."
+],
+[
+"can()",
+"هل دور هذا الموظف يسمح بهذا الأمر؟ يقرأ الجواب من staff.yaml.",
+"permissions:\n  delete:  [operator, supervisor]   # delete from the dashboard (a reason is needed)\n  restore: [supervisor]             # restore from deleted alerts",
+[
+[
+"1",
+"قسم الصلاحيات في ملف config/staff.yaml."
+],
+[
+"2",
+"الحذف: للمناوب operator والمشرف supervisor."
+],
+[
+"3",
+"الاسترجاع: للمشرف فقط."
+]
+],
+"الصلاحيات في ملف إعدادات، مو داخل الكود. تغيّرها بدون برمجة."
+],
+[
+"allowed()",
+"قائمة الأوامر المسموحة لهذا الموظف. الشاشة تستخدمها لإخفاء الأزرار الممنوعة."
+]
+]
+},
+{
+"f": "storage/local.py",
+"sub": "268 سطر: قاعدة البيانات",
+"p": [
+"storage/local.py"
+],
+"rows": [
+"التجهيز",
+[
+"SCHEMA",
+"شكل الجدولين: alerts للتنبيهات، و events للسجل."
+],
+[
+"TRIGGER",
+"قاعدتان داخل قاعدة البيانات تحميان السجل.",
+"CREATE TRIGGER IF NOT EXISTS events_no_update BEFORE UPDATE ON events\nBEGIN SELECT RAISE(ABORT, 'audit log is append-only'); END;\nCREATE TRIGGER IF NOT EXISTS events_no_delete BEFORE DELETE ON events\nBEGIN SELECT RAISE(ABORT, 'audit log is append-only'); END;",
+[
+[
+"1",
+"أنشئ حارسًا اسمه events_no_update، يشتغل قبل أي تعديل (UPDATE) على جدول السجل events."
+],
+[
+"2",
+"إذا حاول أحد يعدّل: أوقف العملية (ABORT)، واطلع رسالة «السجل للإضافة فقط»."
+],
+[
+"3",
+"حارس ثانٍ اسمه events_no_delete، يشتغل قبل أي حذف (DELETE)."
+],
+[
+"4",
+"يلغي الحذف بنفس الرسالة."
+]
+],
+"السجل مثل دفتر مكتوب بالقلم: تقدر تضيف سطرًا جديدًا، لكن ما تقدر تمسح أو تعدّل سطرًا قديمًا. حتى لو أحد فتح قاعدة البيانات بنفسه وكتب أمرًا. والاختبار test_audit_log_is_append_only يتأكد من هذا."
+],
+[
+"__init__()",
+"ينشئ مجلدات الصور والمقاطع، ويفتح ملف قاعدة البيانات alerts.db."
+],
+[
+"NEW_COLUMNS / _migrate()",
+"لو قاعدة البيانات قديمة، يضيف الأعمدة الناقصة بدون ما يخرب البيانات."
+],
+"الكتابة",
+[
+"save_alert()",
+"يحفظ تنبيهًا جديدًا مع صورته، ويرجّع رقمه."
+],
+[
+"_move()",
+"ينقل الصورة أو المقطع إلى مجلده، ويسمّيه برقم التنبيه."
+],
+[
+"attach_clip()",
+"يربط المقطع بالتنبيه لما يجهز."
+],
+[
+"review()",
+"يحفظ قرار المناوب، ووقته، ومين اتخذه."
+],
+[
+"archive()",
+"أرشفة أو إرجاع من الأرشيف."
+],
+[
+"set_note()",
+"يحفظ الملاحظة."
+],
+[
+"delete()",
+"الحذف هنا تعليم فقط: deleted = 1 مع الوقت والسبب ومين حذف. التنبيه نفسه يبقى."
+],
+[
+"log_event()",
+"يضيف سطرًا للسجل."
+],
+[
+"_update()",
+"دالة عامة تعدّل أعمدة تنبيه. فيها قفل lock عشان ما يكتب اثنان في نفس اللحظة."
+],
+"القراءة",
+[
+"list_events()",
+"يقرأ السجل مع الفلاتر."
+],
+[
+"list_alerts() / get_alert()",
+"يقرأ التنبيهات، أو تنبيهًا واحدًا."
+],
+[
+"_row()",
+"يحوّل صف قاعدة البيانات إلى قاموس، ويفك حقول JSON."
+],
+[
+"media_path()",
+"يحوّل رابطًا مثل /media/clips/12.mp4 إلى مسار ملف على الجهاز."
+]
+]
+},
+{
+"f": "alerts/manager.py",
+"sub": "102 سطر: من حادثة إلى تنبيه",
+"p": [
+"alerts/manager.py"
+],
+"rows": [
+[
+"__init__()",
+"يجهّز: التخزين، واسم الكاميرا، ومدة منع التكرار (15 ثانية)، ومسجّل المقاطع."
+],
+[
+"add_frame()",
+"كل صورة من الكاميرا تمر هنا، وتنحفظ مؤقتًا عشان المقطع."
+],
+[
+"handle()",
+"لكل حادثة: يمنع التكرار، ويحفظ التنبيه، ويكتب في السجل، ويطلب المقطع.",
+"key = (ev.type, tuple(sorted(ev.track_ids)))\nif ev.ts - self._last.get(key, -1e9) < self.cooldown_s:\n    continue\nself._last[key] = ev.ts",
+[
+[
+"1",
+"key: «بصمة» الحادثة، وهي نوعها وأرقام الأشخاص مرتبة. مثل: (fight, (3, 7))."
+],
+[
+"2",
+"هل آخر تنبيه بنفس البصمة كان قبل أقل من 15 ثانية (cooldown_s)؟"
+],
+[
+"3",
+"نعم: continue تعني تجاهل هذي الحادثة وروح للي بعدها."
+],
+[
+"4",
+"لا: يحفظ وقتها كآخر تنبيه لهذي البصمة، وبعدها يحفظ التنبيه بـ save_alert ويطلب المقطع."
+]
+],
+"المشاجرة الوحدة ممكن تستمر دقيقة. بدون هذي الأسطر ينزل على المناوب تنبيه كل ثانية لنفس المشاجرة."
+],
+[
+"_log()",
+"يكتب في السجل باسم «النظام». لو فشل، يسجل الخطأ وما يوقف النظام."
+],
+[
+"_clip_ready()",
+"لما يجهز المقطع، يربطه بالتنبيه."
+],
+[
+"close()",
+"عند الإغلاق يكمل كتابة المقاطع اللي ما خلصت."
+]
+]
+},
+{
+"f": "alerts/clips.py",
+"sub": "121 سطر: مقطع الحادثة",
+"p": [
+"alerts/clips.py"
+],
+"rows": [
+[
+"CODECS / pick_codec()",
+"يختار صيغة فيديو يقدر الجهاز يكتبها والمتصفح يشغّلها."
+],
+[
+"ClipRecorder.__init__()",
+"كم ثانية قبل الحادثة وبعدها (5 و 5)، وعرض الفيديو."
+],
+[
+"_encode()",
+"يصغّر الصورة ويضغطها JPEG، عشان ما تاخذ ذاكرة كثيرة."
+],
+[
+"add()",
+"يضيف الصورة لآخر 5 ثوانٍ، ويرمي الأقدم. ولما تكتمل 5 ثوانٍ بعد الحادثة، يبدأ كتابة المقطع."
+],
+[
+"request()",
+"يبدأ مقطعًا جديدًا من لحظة الحادثة."
+],
+[
+"flush()",
+"يكتب المقاطع الناقصة، مثلًا لما ينتهي ملف الفيديو."
+],
+[
+"_write_job()",
+"يكتب نسختين: مقطع فيه المربعات للمناوب، ومقطع خام للتدريب لاحقًا."
+],
+[
+"_write()",
+"يحوّل الصور المحفوظة إلى ملف فيديو."
+]
+]
+},
+{
+"f": "core/audit.py",
+"sub": "92 سطر: قراءة السجل",
+"p": [
+"core/audit.py"
+],
+"rows": [
+[
+"ACTIONS / STATUS",
+"أسماء العمليات والحالات بالعربي، مثل review ← «مراجعة»."
+],
+[
+"describe()",
+"يكتب سطر السجل بكلام مفهوم، مثل «تأكيد» أو «السبب: ...»."
+],
+[
+"actor_label()",
+"اسم صاحب العملية: «النظام» أو رقم الموظف واسمه."
+],
+[
+"to_csv()",
+"يصدّر السجل ملف CSV."
+]
+]
+},
+{
+"f": "dashboard/models_info.py",
+"sub": "103 سطر: صفحة النماذج",
+"p": [
+"dashboard/models_info.py"
+],
+"rows": [
+[
+"MODELS",
+"يربط كل نموذج بنوعه: fall ← سقوط، violence ← مشاجرة."
+],
+[
+"_describe()",
+"وصف النموذج: اسمه، ونوعه، وبياناته، وأمر تدريبه."
+],
+[
+"_bundle()",
+"يفتح ملف models/*.joblib، ويقرأ نتائج التدريب منه."
+],
+[
+"_num()",
+"يرتب الأرقام للعرض."
+],
+[
+"models_info()",
+"يجمع كل هذا لصفحة النماذج: هل النموذج موجود، وما نتائجه."
+]
+]
+},
+{
+"f": "storage/base.py",
+"sub": "190 سطر: القالب المشترك",
+"p": [
+"storage/base.py"
+],
+"rows": [
+[
+"Storage",
+"القالب: أي نوع تخزين لازم يكون فيه نفس الدوال (save_alert، و review، و delete...)."
+],
+[
+"_decorate()",
+"يضيف للتنبيه معلومات العرض، مثل اسم النوع."
+],
+[
+"archive_false_alarms()",
+"يؤرشف كل الإنذارات الكاذبة، ويرجّع أرقامها."
+],
+[
+"stats()",
+"يحسب أرقام الإحصائيات لكل نوع: الكل، واليوم، والمؤكد، والكاذب، والدقة."
+]
+]
+},
+{
+"f": "storage/memory.py + supabase_store.py + __init__.py + docs/supabase_setup.md",
+"sub": "تخزين بديل",
+"p": [
+"storage/memory.py",
+"storage/supabase_store.py",
+"storage/__init__.py",
+"docs/supabase_setup.md"
+],
+"rows": [
+[
+"MemoryStorage",
+"نفس دوال local.py، لكن في الذاكرة. تُستخدم في الاختبارات."
+],
+[
+"SupabaseStorage",
+"نفس دوال local.py، لكن في السحابة. اختياري، والافتراضي SQLite."
+],
+[
+"_iso() / _epoch() / _fix() / _upload()",
+"تحويل الوقت بين الصيغتين، ورفع الصور والمقاطع لـ Supabase."
+],
+[
+"make_storage()",
+"في __init__.py: يختار نوع التخزين حسب الإعدادات."
+],
+[
+"docs/supabase_setup.md",
+"دليل خطوة بخطوة لتشغيل التخزين السحابي Supabase بدل SQLite."
+]
+]
+},
+{
+"f": "tools/",
+"sub": "أدوات تشغّلها بيدك",
+"p": [
+"tools/export_learning.py",
+"tools/reset_data.py"
+],
+"rows": [
+[
+"export_learning.py",
+"يصدّر قرارات المناوب (مؤكد أو كاذب) مع مقاطعها الخام، كبيانات تدريب جديدة للعضو 4."
+],
+[
+"reset_data.py",
+"يصفّر بيانات التجربة: التنبيهات والسجل. ينقلها لنسخة احتياطية، ويبقي الإعدادات والنماذج."
+]
+]
+},
+{
+"f": "tests/",
+"sub": "10 اختبارات تخص شغلك",
+"p": [
+"tests/test_audit.py",
+"tests/test_archive_learning.py"
+],
+"rows": [
+[
+"test_pin_login_and_token",
+"الدخول بالرمز، ورمز الجلسة."
+],
+[
+"test_audit_log_is_append_only",
+"السجل ما ينعدل ولا ينحذف."
+],
+[
+"test_soft_delete_hides_everywhere_but_keeps_data",
+"الحذف يخفي التنبيه ويبقي بياناته."
+],
+[
+"test_staff_registry",
+"قراءة الموظفين والصلاحيات."
+],
+[
+"test_api_audit_trail",
+"كل زر في الـ API ينكتب في السجل."
+],
+[
+"test_models_info",
+"صفحة النماذج."
+],
+[
+"test_categories_archive_and_stats",
+"الأرشفة والإحصائيات."
+],
+[
+"test_old_database_is_upgraded",
+"ترقية قاعدة بيانات قديمة."
+],
+[
+"test_raw_clip_and_export",
+"المقطع الخام والتصدير."
+],
+[
+"test_dashboard_api_archive_flow",
+"أزرار الأرشفة من أولها لآخرها."
+]
+]
+}
+],
+"qa": [
+{
+"qe": "What does the backend do in your system?",
+"qa": "ماذا يفعل الباك اند في نظامكم؟",
+"ae": "It is the server. It saves the alerts, gives them to the dashboard, checks who the user is, and writes every action in the log.",
+"aa": "هو الخادم: يحفظ التنبيهات، ويعطيها للشاشة، ويتحقق من هوية المستخدم، ويكتب كل عملية في السجل."
+},
+{
+"qe": "How does the login work?",
+"qa": "كيف يعمل تسجيل الدخول؟",
+"ae": "The user sends a staff ID and a PIN. If they are right, the server makes a random session token. The page sends this token with every action.",
+"aa": "المستخدم يرسل رقمه الوظيفي ورمزه السري. إذا كانا صحيحين، ينشئ الخادم رمز جلسة عشوائيًا، والصفحة ترسله مع كل أمر."
+},
+{
+"qe": "What happens after five wrong PINs?",
+"qa": "ماذا يحدث بعد خمس محاولات خاطئة؟",
+"ae": "The ID is locked for one minute, and every wrong try is saved in the log.",
+"aa": "يُقفل الرقم دقيقة، وتُحفظ كل محاولة خاطئة في السجل."
+},
+{
+"qe": "What is the difference between error 401 and 403?",
+"qa": "ما الفرق بين الخطأ 401 و 403؟",
+"ae": "401 means we do not know who you are, so you must log in. 403 means we know you, but your role does not allow this action.",
+"aa": "401 يعني لا نعرف من أنت فيجب أن تسجل الدخول. 403 يعني نعرفك لكن دورك لا يسمح بهذا الأمر."
+},
+{
+"qe": "Can someone change or delete the audit log?",
+"qa": "هل يستطيع أحد تعديل السجل أو حذفه؟",
+"ae": "No. The database has two triggers. They stop any update or delete on the events table.",
+"aa": "لا. قاعدة البيانات فيها قاعدتان (Triggers) توقفان أي تعديل أو حذف على جدول السجل."
+},
+{
+"qe": "When a user deletes an alert, is it really gone?",
+"qa": "عندما يحذف المستخدم تنبيهًا، هل يختفي فعلًا؟",
+"ae": "No. It only leaves the screen. It stays in the database and the log, with the reason. A supervisor can restore it.",
+"aa": "لا. يختفي من الشاشة فقط، ويبقى في قاعدة البيانات والسجل مع السبب، والمشرف يستطيع استرجاعه."
+},
+{
+"qe": "Why do you use hmac.compare_digest?",
+"qa": "لماذا تستخدمون hmac.compare_digest؟",
+"ae": "It takes the same time for a right or a wrong PIN, so nobody can learn the PIN from the answer time.",
+"aa": "لأنها تأخذ نفس الوقت مع الرمز الصحيح والخاطئ، فلا أحد يعرف الرمز من سرعة الرد."
+},
+{
+"qe": "Why SQLite?",
+"qa": "لماذا SQLite؟",
+"ae": "It works inside the PC with no internet and no extra server, so the data stays in the building.",
+"aa": "يعمل داخل الجهاز بدون إنترنت وبدون خادم إضافي، فتبقى البيانات داخل المنشأة."
+}
+],
+"codeNote": "<div class=\"dupnote\"><h4>ليش تشوف نفس الاسم في أكثر من ملف؟</h4><p style=\"margin:0\">مثلًا review موجودة في 5 ملفات. هذا مو تكرار: كل وحدة لها شغلة، والتخزين له ثلاثة أنواع بديلة، والنظام يشغّل واحد بس منها حسب الإعدادات.</p><table>\n<tr><td>dashboard/app.py</td><td>يستقبل ضغطة المناوب، ويتحقق من صلاحيته.</td></tr>\n<tr><td>storage/base.py</td><td>«العقد» بس: أي تخزين لازم يكون فيه review. ما فيه كود فعلي.</td></tr>\n<tr><td>storage/local.py</td><td>يحفظ القرار في SQLite على الجهاز. هذا الافتراضي.</td></tr>\n<tr><td>storage/memory.py</td><td>يحفظه في الذاكرة، للاختبارات.</td></tr>\n<tr><td>storage/supabase_store.py</td><td>يحفظه في السحابة، اختياري.</td></tr></table>\n<p style=\"margin:0;font-size:15px\">عشان كذا شرحنا دوال التخزين مرة وحدة في local.py، والنوعين الثانيين بسطر لكل واحد. وإذا سألتك اللجنة قل:</p><p dir=\"ltr\" lang=\"en\" style=\"margin:6px 0 0;text-align:right;font-size:15px\">Each storage type has the same functions, so the server can use any of them without changes.</p></div>"
+});
+LESSONS.push({
+id:'member-3', o:3, title:'النماذج والرؤية (AI)', dur:30,
+lead:'أنت <b>عين النظام وعقله</b>: تاخذ الصورة من الكاميرا، وتلقى الأشخاص فيها، وتتأكد إنهم بشر فعلًا، ثم تقرر: هل فيه سقوط؟ مشاجرة؟ دخول منطقة محظورة؟ والنتيجة «حادثة» فيها النوع والنسبة والسبب، تسلّمها للعضو 2.',
+story:[
+ [0,'الكاميرا تصوّر الممر','الصور تدخل النظام صورة ورا صورة.',null],
+ [3,'YOLO يلقى الأشخاص','في كل صورة: مربع حول كل شخص، و 17 نقطة في جسمه (الرأس، والكتفين، والكوعين، والركبتين...)، ورقم ثابت لكل شخص عشان نتابعه.','core/detector.py'],
+ [3,'فلتر الإنسان يتأكد','هل هذا إنسان فعلًا؟ أو كيبل أو ظل أو كرسي؟ أي شيء ما يشبه جسم إنسان ينرفض قبل أي قرار.','core/filters.py'],
+ [3,'القواعد الثلاث تقرر','السقوط: نموذج مدرّب يشوف آخر ثانيتين. المشاجرة: نموذج مدرّب يشوف كل شخصين قريبين. المنطقة: هل القدمين داخل المنطقة المرسومة؟','rules/fall.py · rules/violence.py · rules/zone_intrusion.py'],
+ [3,'تطلع «حادثة»','مثال: سقوط، النسبة 91%، الشخص رقم 7، والسبب «كان واقف ونزل للأرض».','core/types.py'],
+ [2,'الخادم يحفظها ويوصلها للشاشة','وبعدها المناوب يقرر.',null]],
+yes:['تشغيل YOLO والتتبع (ByteTrack) على كرت Intel','فلتر «هل هذا إنسان؟»','قرار السقوط والمشاجرة ودخول المنطقة','رسم المربعات والنسب على الفيديو'],
+no:['تدريب النماذج وقياس دقتها (العضو 4)','حفظ التنبيه وإرساله للشاشة (العضو 2)','شكل صفحة المناوب (العضو 1)'],
+quiz:[
+ {q:'وش اللي يطلع منك في الآخر ويستلمه العضو 2؟',a:['صورة فقط','«حادثة»: النوع والنسبة والسبب والأشخاص','قرار المناوب'],r:1,fb:'أنت تطلع «حادثة» (Event)، والعضو 2 يحفظها ويوصلها للشاشة.'},
+ {q:'وين تعدّل أرقام قواعد السقوط، مثل مدة التأكيد confirm_s؟',a:['rules/fall.py','config/settings.yaml','core/detector.py'],r:1,fb:'الأرقام كلها في config/settings.yaml (عند القائد)، والكود يقرأها منه، فما تحتاج تعدّل الكود.'},
+ {q:'YOLO شاف كيبل شاحن وحسبه شخص. وش يوقف التنبيه الغلط؟',a:['النموذج المدرّب','فلتر الإنسان','المناوب'],r:1,fb:'فلتر الإنسان يرفضه قبل أي قرار، لأن نقاطه مو على شكل جسم إنسان.'},
+ {q:'شخصين تضاربوا نص ثانية بس. هل ينطلق تنبيه مشاجرة؟',a:['نعم على طول','لا، لازم تستمر الدرجة فوق الحد ثانية كاملة','يعتمد على المناوب'],r:1,fb:'sustain_s = 1.0: الدرجة لازم تبقى فوق الحد ثانية كاملة، عشان حركة سريعة وحدة ما تطلق تنبيه.'}],
+files:[
+ ['core/detector.py','YOLO11n-Pose + التتبع ByteTrack + التحويل لـ OpenVINO.','k'],
+ ['core/filters.py','فلتر «هل هذا إنسان؟»: 12 سببًا للرفض.','k'],
+ ['rules/fall.py','قرار السقوط: النموذج المدرّب، ثم التأكيد.','k'],
+ ['rules/violence.py','قرار المشاجرة: لكل شخصين قريبين.','k'],
+ ['rules/zone_intrusion.py','قرار دخول المنطقة المحظورة.','k'],
+ ['core/types.py','شكل البيانات: Person (شخص) و Event (حادثة).','k'],
+ ['rules/__init__.py + rules/base.py','يبني القواعد الثلاث من الإعدادات، والقالب المشترك لها.','r'],
+ ['core/draw.py','يرسم المربعات والهيكل والمناطق والنسب على الفيديو.','r'],
+ ['config/zones.json + tools/draw_zones.py','المناطق المرسومة، والأداة اللي ترسمها بالماوس.','r'],
+ ['tests/test_rules.py + tests/test_human_filter.py','24 اختبارًا للقواعد والفلتر.','r']],
+filesNote:'ملفات الخصائص rules/fall_features.py و rules/violence_features.py عند العضو 4، لأنها نفس الأرقام اللي يتدرّب عليها النموذج. أنت تستخدمها بس.',
+keys:[
+ ['YOLO جاهز، ما دربناه','YOLO11n-Pose مدرّب مسبقًا على صور COCO، ويعطي 17 نقطة في الجسم. اخترناه لأنه صغير وسريع ويشتغل على لابتوب بكرت Intel عن طريق OpenVINO.','YOLO is ready and pretrained. It is small and fast, so it runs live on an Intel laptop.'],
+ ['ما نتعرّف على الوجوه','النظام يشوف حركة الجسم بس: النقاط والمربع. ما يحلل الوجه ولا يعرف مين الشخص، والرقم اللي فوقه رقم تتبع مؤقت.','We do not recognize faces. We only look at body movement.'],
+ ['فلتر الإنسان قبل أي قرار','الثقة، وعدد النقاط، والكتفين، وشكل الجسم، والتشريح، والثبات ثانية كاملة. هذا يمنع تنبيهات من كيبل أو ظل أو نص جسم قريب من الكاميرا.','The human filter checks that the shape is a real person before any decision.'],
+ ['النموذج يكتشف، والقاعدة تضبط التنبيه','النموذج يعطي نسبة. والقاعدة تقول متى ينطلق التنبيه: السقوط لازم ما يقوم خلال ثانية، والمشاجرة لازم تستمر ثانية، والمنطقة لازم يبقى فيها ثانية ونص.','The model gives a score. The rules decide when to send an alert.'],
+ ['كل تنبيه معه سببه','مع كل حادثة أسباب بكلام واضح، مثل «قريبين جدًا» و«حركة يدين قوية». فالمناوب يفهم ليش النظام نبّه.','Every alert comes with its reasons in clear words.']],
+code:[
+ {f:'core/detector.py', sub:'150 سطر: YOLO والتتبع', p:['core/detector.py'], rows:[
+  ['PoseTracker.__init__()','يحمّل نموذج YOLO11n-Pose، ويحفظ الإعدادات: حجم الصورة 640، وأقل ثقة 0.4.'],
+  ['_prepare()','أول مرة بس: يحوّل النموذج لصيغة OpenVINO عشان يشتغل أسرع على كرت Intel. ياخذ دقيقة تقريبًا.'],
+  ['_probe()','يجرب كرت Intel أولًا، ثم المعالج. ويختار أول واحد يشتغل.'],
+  ['__call__()','قلب الملف: ياخذ صورة، ويرجّع قائمة الأشخاص.',
+`res = self.model.track(
+    frame,
+    persist=True,
+    tracker="bytetrack.yaml",
+    classes=[0],
+    conf=self.conf,
+    imgsz=self.imgsz,
+)[0]`,
+   [['1','track: شغّل YOLO على الصورة، ومعه التتبع.'],['3','persist=True: تذكّر الأشخاص من الصورة اللي قبل، عشان كل شخص يبقى له نفس الرقم.'],['4','bytetrack: طريقة التتبع اللي تعطي كل شخص رقمًا ثابتًا.'],['5','classes=[0]: ابحث عن الأشخاص بس. في COCO الرقم 0 يعني person.'],['6','conf: أقل ثقة 40%. الأضعف منها ينرمي.'],['7','imgsz: يصغّر الصورة لـ 640 بكسل عشان السرعة.']],
+   'نعطي YOLO صورة، ويرجّع لنا كل شخص فيها: مربعه، ورقمه الثابت، و 17 نقطة في جسمه. وبعدها نحوّل النتيجة لقائمة Person.'],
+  ['FakeDetector','كاشف وهمي للاختبارات: يرجّع أشخاصًا جاهزين بدون كاميرا ولا YOLO.'],
+  ['make_detector()','يبني PoseTracker من الإعدادات.'],
+  ['kpt()','يرجّع نقطة من الجسم إذا كانت واضحة (ثقتها 30% أو أكثر)، وإلا None.'],
+  ['_HideDeprecation / _silence_deprecation()','يخفي رسائل تحذير مزعجة من مكتبة ultralytics. ما تغيّر شيء.']]},
+ {f:'core/filters.py', sub:'180 سطر: هل هذا إنسان؟', p:['core/filters.py'], rows:[
+  ['HumanFilter.__init__()','يحفظ الحدود من الإعدادات: الثقة 0.6، و 8 نقاط واضحة على الأقل، وثانية كاملة قبل ما يعتمد الشخص.'],
+  ['check()','يمر على الشكل بالترتيب، ويرجّع سبب الرفض أو None إذا كان إنسانًا.',
+`if p.conf < self.min_conf:
+    return "conf"
+if int(vis.sum()) < self.min_keypoints:
+    return "few-points"
+if not (vis[L_SHOULDER] and vis[R_SHOULDER]):
+    return "no-shoulders"
+ratio = p.width / max(p.height, 1)
+if ratio < 0.15 or ratio > 7:
+    return "shape"`,
+   [['1 و 2','ثقة YOLO أقل من 60%؟ يرفضه بسبب conf.'],['3 و 4','أقل من 8 نقاط واضحة من 17؟ يرفضه: few-points.'],['5 و 6','ما فيه كتفين واضحين؟ يرفضه: no-shoulders.'],['7 إلى 9','المربع رفيع جدًا أو عريض جدًا، مثل الكيبل أو العمود؟ يرفضه: shape.']],
+   'مثل حارس بوابة عنده قائمة أسئلة. أي سؤال يفشل فيه الشكل، يرجع السبب وما يدخل. الأسباب تطلع على الفيديو كمربع رمادي، فتعرف ليش انرفض.'],
+  ['_anatomy_ok()','يتأكد إن مقاسات الجسم منطقية: الرأس فوق الكتفين، وطول اليد مناسب للجسم، والجهتين متقاربتين.'],
+  ['is_human_shape()','نفس check، بس يرجّع نعم أو لا.'],
+  ['__call__()','يمر على كل الأشخاص: يرجّع المقبولين، والمرفوضين مع السبب. والشخص الجديد لازم يثبت ثانية كاملة قبل ما ينقبل (سبب new).'],
+  ['make_filter()','يبني الفلتر من الإعدادات.']]},
+ {f:'rules/fall.py', sub:'288 سطر: السقوط', p:['rules/fall.py'], rows:[
+  ['torso_angle()','زاوية الجذع: من منتصف الورك لمنتصف الكتفين. الواقف قريب من 0، والممدد قريب من 90.'],
+  ['fall_reasons()','يكتب أسباب السقوط بكلام واضح، من نفس الأرقام.'],
+  ['FallRule.__init__()','يحفظ الإعدادات، ويحمّل نموذج السقوط إذا كان موجودًا (mode: auto).'],
+  ['_load_model()','يفتح models/fall.joblib، ويتأكد إن أسماء الخصائص نفس الكود، وياخذ الحد من التدريب.'],
+  ['_model_step()','النموذج يقرر: لكل شخص، كم احتمال إنه طاح في آخر ثانيتين.',
+`probs = self.model.predict_proba(np.stack([f for _, f in feats]))[:, 1]
+for (p, f), pr in zip(feats, probs):
+    if pr >= self.alert_score and p.tid not in self._alerted:
+        self._pending.setdefault(p.tid, (ts, float(pr), f))
+...
+if self.posture(p) == "upright":
+    self._pending.pop(t)
+    continue
+if ts - t0 >= self.confirm_s:`,
+   [['1','النموذج يعطي كل شخص نسبة: كم يشبه هذا سقوط.'],['2 إلى 4','إذا النسبة فوق الحد، ما ينبّه على طول: يحطه «تحت المراقبة» ويحفظ الوقت.'],['5','النقاط ... تعني أسطرًا بينهم حذفناها للاختصار.'],['6 إلى 8','إذا وقف الشخص على طول، فهو ما طاح فعلًا: يشيله من المراقبة.'],['9','إذا مرت ثانية (confirm_s) وهو ما وقف: هنا يطلق حادثة السقوط.']],
+   'النموذج يقول «يمكن طاح». والقاعدة تنتظر ثانية: إذا قام على طول فهو مو سقوط حقيقي، وإذا ما قام ينطلق التنبيه.'],
+  ['posture()','يقرر وضع الجسم: واقف، أو ممدد، أو «ما أقدر أحدد». وما يقرر إلا إذا الجذع والرجلين واضحة.'],
+  ['_was_upright_nearby()','أحيانًا التتبع يعطي الشخص رقمًا جديدًا لما يطيح. فيشيك: كان فيه شخص واقف قريب هنا قبل 3 ثوانٍ؟'],
+  ['_ignored()','هل الشخص داخل منطقة «سرير» (no_fall)؟ هناك الاستلقاء طبيعي، فيتجاهله.'],
+  ['update()','يُستدعى مع كل صورة: يشغّل النموذج إذا موجود، وإلا يستخدم الطريقة اليدوية: كان واقف، ثم نزل للأرض، وبقي 2.5 ثانية.']]},
+ {f:'rules/violence.py', sub:'124 سطر: المشاجرة', p:['rules/violence.py'], rows:[
+  ['violence_reasons()','يكتب الأسباب: «قريبين جدًا»، «حركة يدين قوية»، «حركة رجلين»، «اندفاع».'],
+  ['ViolenceRule.__init__()','يحفظ الإعدادات، ويحمّل نموذج المشاجرة إذا موجود.'],
+  ['_load_model()','يفتح models/violence.joblib، وياخذ الحد من التدريب (الحين 0.61).'],
+  ['score()','يعطي درجة من 0 إلى 1: من النموذج إذا موجود، وإلا من المعادلة اليدوية.'],
+  ['update()','لكل شخصين قريبين: يحسب الدرجة، وينبّه إذا بقيت فوق الحد ثانية.',
+`for pair in self.buf.candidate_pairs(persons, max_dist=self.proximity * 2):
+    f = self.buf.pair_features(*pair, ts)
+    s = self.score(f)
+    if s >= self.alert_score:
+        self._high_since.setdefault(pair, ts)
+        held = ts - self._high_since[pair]
+        if held >= self.sustain_s and ts - self._alerted.get(pair, -1e9) > 20:`,
+   [['1','يمر على الأزواج القريبة بس. البعيدين عن بعض ما يحتاج يشيكهم.'],['2','يحسب 13 رقمًا عن حركة الشخصين في آخر ثانية ونص.'],['3','النموذج يعطي الدرجة.'],['4 و 5','الدرجة فوق الحد؟ يسجّل متى بدأت.'],['6','كم صار لها فوق الحد؟'],['7','إذا ثانية كاملة (sustain_s)، وما نبّهنا على نفس الشخصين خلال 20 ثانية: تنبيه.']],
+   'حركة وحدة سريعة ما تكفي. لازم الدرجة تبقى عالية ثانية كاملة، عشان السلام باليد أو التدافع الخفيف ما يطلق تنبيه.']]},
+ {f:'rules/zone_intrusion.py', sub:'77 سطر: المنطقة المحظورة', p:['rules/zone_intrusion.py'], rows:[
+  ['ZoneIntrusionRule.__init__()','ياخذ المناطق المحظورة بس من المناطق المرسومة، ومدة البقاء (1.5 ثانية).'],
+  ['update()','هل نقطة القدمين داخل المنطقة؟',
+`if cv2.pointPolygonTest(poly, p.feet, False) < 0:
+    continue
+self._entered.setdefault(key, ts)
+dwell = ts - self._entered[key]
+elif dwell >= self.min_dwell_s:`,
+   [['1 و 2','pointPolygonTest: هل نقطة القدمين داخل الشكل المرسوم؟ إذا لا، كمّل للشخص اللي بعده.'],['3','أول مرة يدخل؟ احفظ وقت الدخول.'],['4','كم صار له داخل المنطقة؟'],['5','إذا 1.5 ثانية أو أكثر: تنبيه دخول منطقة.']],
+   'ناخذ نقطة القدمين، يعني وين واقف الشخص فعلًا، مو رأسه. إذا بقي داخل المنطقة ثانية ونص، ينطلق التنبيه. واللي يمر بسرعة ما ينبّه عليه.']]},
+ {f:'core/types.py', sub:'87 سطر: شكل البيانات', p:['core/types.py'], rows:[
+  ['NOSE ... R_ANKLE','أرقام نقاط الجسم في صيغة COCO: الأنف 0، والكتفين 5 و 6، والورك 11 و 12...'],
+  ['SKELETON','أي نقطة تتوصل بأي نقطة عشان نرسم الهيكل.'],
+  ['Person','شخص في صورة: رقم التتبع، والمربع، والثقة، و 17 نقطة. ومعه center و feet و width و height.'],
+  ['Event','الحادثة اللي تطلع منك: النوع، والعنوان، والكاميرا، والأشخاص، والثقة، والوقت، والأسباب.'],
+  ['EVENT_TITLES / CATEGORY_OF / CATEGORIES / TYPES_OF','أسماء الحوادث، وكل نوع لأي مجموعة: مشاجرة، أو سقوط، أو منطقة.']]},
+ {f:'rules/__init__.py + rules/base.py', sub:'54 سطر: تجميع القواعد', p:['rules/__init__.py','rules/base.py'], rows:[
+  ['build_rules()','يبني القواعد الثلاث لكل كاميرا من الإعدادات. والقاعدة اللي enabled: false ما تنبني.'],
+  ['SKIP / _opts()','يشيل الإعدادات اللي ما تخص القاعدة، مثل enabled.'],
+  ['Rule','القالب المشترك: كل قاعدة لازم فيها update().'],
+  ['_mark_alert() / _refresh_states()','يحدد لون الشخص على الفيديو: عادي، أو «تحت المراقبة» (أصفر)، أو «تنبيه» (أحمر).']]},
+ {f:'core/draw.py', sub:'131 سطر: الرسم على الفيديو', p:['core/draw.py'], rows:[
+  ['GREEN / AMBER / RED / GRAY','ألوان المربعات: أخضر عادي، وأصفر تحت المراقبة، وأحمر تنبيه، ورمادي مرفوض.'],
+  ['zone_pixels()','يحوّل نقاط المنطقة من نسب (0 إلى 1) إلى بكسلات حسب حجم الصورة.'],
+  ['draw_pair_scores()','يكتب درجة المشاجرة بين كل شخصين، ودرجة السقوط فوق كل شخص. تساعد في ضبط الإعدادات.'],
+  ['draw_frame()','يرسم كل شيء: المناطق، والمربعات، والهيكل، والأرقام، والأشكال المرفوضة مع سببها.']]},
+ {f:'config/zones.json + tools/draw_zones.py', sub:'المناطق', p:['config/zones.json','tools/draw_zones.py'], rows:[
+  ['config/zones.json','المناطق المرسومة لكل كاميرا: النوع (محظورة أو سرير)، والنقاط.'],
+  ['draw_zones.py: main()','تفتح صورة من الكاميرا وترسم المنطقة بالماوس. t يغيّر النوع، و s يحفظ.'],
+  ['finish() / on_mouse()','تقفل المنطقة الحالية، وتضيف نقطة مع كل ضغطة.']]},
+ {f:'tests/test_rules.py + tests/test_human_filter.py', sub:'24 اختبارًا', p:['tests/test_rules.py','tests/test_human_filter.py'], rows:[
+  ['test_zone_* (3)','المنطقة: ينبّه مرة بعد المدة، وما ينبّه على اللي يمر بسرعة، وينبّه من جديد إذا طلع ورجع.'],
+  ['test_fall_* و test_lying_* و test_no_fall_zone (4)','السقوط يكتشف، حتى لو تغيّر رقم الشخص. والممدد من البداية مو سقوط، والسرير يتجاهله.'],
+  ['test_fight_* و test_close_* و test_far_* و test_walking_* (4)','المشاجرة تنكشف، أما القريبين الهادئين والبعيدين واللي يمشون مع بعض فما ينبّه عليهم.'],
+  ['test_filter_* و test_cable_* و test_no_shoulders و test_upside_down و test_real_people_still_pass (8)','الفلتر يرفض الأشياء والكيبلات والأشكال المقلوبة، والناس الحقيقيين ينقبلون.'],
+  ['test_half_body_* و test_bending_* و test_lying_without_* و test_*_in_pipeline (5)','نص جسم قريب من الكاميرا، أو انحناء، أو شيء يطيح: ما ينبّه. والسقوط الحقيقي ينبّه.']]}
+],
+qa:[
+ {qe:'Why do you use YOLO11n-Pose?',qa:'لماذا تستخدمون YOLO11n-Pose؟',ae:'It is small and fast. It runs live on an Intel laptop and gives 17 body points. We do not need to train a vision model from zero.',aa:'لأنه صغير وسريع، يعمل مباشرة على لابتوب بكرت Intel ويعطي 17 نقطة في الجسم، فلا نحتاج تدريب نموذج رؤية من الصفر.'},
+ {qe:'What is OpenVINO, and why do you use it?',qa:'ما هو OpenVINO، ولماذا تستخدمونه؟',ae:'It is a tool from Intel. It makes the model run faster on the Intel graphics card in our laptop.',aa:'أداة من Intel تخلي النموذج يشتغل أسرع على كرت Intel اللي في اللابتوب.'},
+ {qe:'How do you keep the same number for each person?',qa:'كيف تحافظون على نفس الرقم لكل شخص؟',ae:'We use ByteTrack. It links each person to the same person in the last frame, so the ID stays the same.',aa:'نستخدم ByteTrack، يربط كل شخص بنفس الشخص في الصورة السابقة، فيبقى الرقم ثابتًا.'},
+ {qe:'What does the human filter do?',qa:'ماذا يفعل فلتر الإنسان؟',ae:'It checks that the shape is a real person. It stops alerts from things like a cable, a shadow or half a body near the camera.',aa:'يتأكد أن الشكل إنسان حقيقي، فيمنع التنبيهات من أشياء مثل كيبل أو ظل أو نصف جسم قريب من الكاميرا.'},
+ {qe:'Does your system know who the person is?',qa:'هل يعرف نظامكم من هو الشخص؟',ae:'No. We do not look at faces. We only use body points, and the number on the person is a temporary tracking ID.',aa:'لا. لا ننظر للوجوه، نستخدم نقاط الجسم فقط، والرقم فوق الشخص رقم تتبع مؤقت.'},
+ {qe:'If the model gives a high fall score, do you send an alert at once?',qa:'إذا أعطى النموذج درجة سقوط عالية، هل ترسلون تنبيهًا مباشرة؟',ae:'No. We wait one second. If the person stands up, it was not a real fall, so there is no alert.',aa:'لا. ننتظر ثانية، إذا وقف الشخص فهو ليس سقوطًا حقيقيًا ولا يوجد تنبيه.'},
+ {qe:'How do you find a fight between two people?',qa:'كيف تكتشفون مشاجرة بين شخصين؟',ae:'For each two close people, we make 13 numbers about their movement. The trained model gives a score, and the score must stay high for one second.',aa:'لكل شخصين قريبين نحسب 13 رقمًا عن حركتهما، والنموذج المدرّب يعطي درجة، ويجب أن تبقى عالية ثانية كاملة.'},
+ {qe:'Why do you use the feet point for the restricted zone?',qa:'لماذا تستخدمون نقطة القدمين للمنطقة المحظورة؟',ae:'The feet show where the person really stands. The head can look inside the zone when the person is only near it.',aa:'القدمان تبيّنان أين يقف الشخص فعلًا، أما الرأس فقد يظهر داخل المنطقة والشخص بجانبها فقط.'}]
+});
+LESSONS.push({
+id:'member-4', o:4, title:'التدريب والاختبارات', dur:30,
+lead:'أنت <b>معلّم النماذج وممتحنها</b>: تجيب فيديوهات حقيقية فيها سقوط ومشاجرات، وتحوّلها لأرقام، وتدرّب عليها نموذجين، ثم تختبرهم على فيديوهات ما شافوها أبدًا. والنتيجة ملفان يستخدمهم النظام (fall.joblib و violence.joblib)، وتقرير بالأرقام اللي تقولها للجنة.',
+storyTitle:'قصة نموذج واحد: من الفيديو إلى النظام',
+story:[
+ [4,'تجيب البيانات','فيديوهات جاهزة ومجانية: GMDCSA-24 للسقوط، و Real Life Violence للمشاجرات (1951 فيديو).','docs/training_guide.md'],
+ [4,'تستخرج الأرقام','نفس YOLO ونفس فلتر النظام يمرون على كل فيديو. ومن حركة الجسم تطلع أرقام: 15 رقمًا للسقوط، و 13 رقمًا لكل شخصين في المشاجرة.','training/extract_*.py · rules/*_features.py'],
+ [4,'تدرّب النموذج','Gradient Boosting يتعلّم من الأرقام: هذي حركة سقوط، وهذي عادية.','training/train_*.py · training/common.py'],
+ [4,'تختبره بصدق','على فيديوهات ما شافها وقت التدريب، وتقارنه بالقواعد اليدوية، ويطلع تقرير.','training/reports/'],
+ [3,'النظام يستخدم النموذج','العضو 3 يحمّله تلقائيًا من مجلد models، وياخذ معه الحد اللي اخترته.',null],
+ [4,'تقيس النظام كاملًا','على مقاطع حقيقية تصوّرونها: كم حادثة اكتشف، وكم إنذار كاذب في الساعة.','tools/evaluate.py']],
+yes:['البيانات وتجهيزها','استخراج الأرقام من الفيديو','تدريب النموذجين واختيار الحد','الاختبار والتقارير والأرقام اللي تنقال للجنة'],
+no:['تشغيل النموذج في البث المباشر (العضو 3)','حفظ التنبيهات (العضو 2)','الشاشة (العضو 1)'],
+quiz:[
+ {q:'وش الملفان اللي تسلّمهم للنظام في الآخر؟',a:['fall.joblib و violence.joblib','settings.yaml و zones.json','index.html و pv.css'],r:0,fb:'نموذج السقوط ونموذج المشاجرة، في مجلد models، والنظام يحمّلهم تلقائيًا.'},
+ {q:'ليش ملفات الخصائص (rules/*_features.py) نفسها في التدريب وفي التشغيل؟',a:['عشان نوفر وقت','عشان النموذج يشوف وقت التشغيل نفس الأرقام اللي تعلّم منها','ما فيه سبب'],r:1,fb:'لو حسبنا الأرقام بطريقة مختلفة وقت التشغيل، النموذج بيشوف أرقامًا ما تعوّد عليها ويغلط.'},
+ {q:'رفعنا حد المشاجرة من 17% إلى 61%. وش صار؟',a:['الإنذارات الكاذبة زادت','الإنذارات الكاذبة نقصت من 29 إلى 20، وفاتت مشاجرتين','ما تغيّر شيء'],r:1,fb:'حد أعلى يعني النموذج لازم يكون متأكد أكثر، فيقل الإزعاج ويفوت شيء بسيط.'},
+ {q:'ليش اختبرنا نموذج السقوط على Subject 4 بالذات؟',a:['لأن فيديوهاته أكثر','لأنه شخص ما شافه النموذج أبدًا وقت التدريب','بالصدفة'],r:1,fb:'هذا أصدق اختبار: شخص جديد كليًا، مثل السجين اللي النموذج ما شافه.'}],
+files:[
+ ['training/common.py','قلب التدريب: الاستخراج، والتدريب، واختيار الحد، والتقرير.','k'],
+ ['rules/fall_features.py','الـ 15 رقمًا عن حركة الجسم للسقوط.','k'],
+ ['rules/violence_features.py','الـ 13 رقمًا عن حركة شخصين للمشاجرة.','k'],
+ ['training/train_fall.py + train_violence.py','أمرا التدريب. كل واحد يطلع نموذجًا وتقريرًا.','k'],
+ ['training/extract_fall.py + extract_violence.py','يحوّلون الفيديوهات لأرقام، ويعرفون أي فيديو سقوط أو مشاجرة.','k'],
+ ['tools/evaluate.py','يقيس النظام كاملًا على مقاطع حقيقية.','k'],
+ ['tests/test_trained_models.py','5 اختبارات للتدريب والنماذج.','r'],
+ ['docs/training_guide.md','دليل التدريب خطوة بخطوة للفريق.','r']],
+filesNote:'الملفات اللي تطلع من شغلك وما تنرفع للمستودع: models/fall.joblib و models/violence.joblib (النماذج)، و training/reports/*.md (التقارير)، و training/cache (الأرقام المستخرجة).',
+keys:[
+ ['دربنا على بيانات حقيقية','السقوط: GMDCSA-24. المشاجرة: Real Life Violence (1951 فيديو). وكل شيء على اللابتوب، بدون Colab ولا إنترنت.','We trained on real videos, on our own laptop.'],
+ ['النموذج: Gradient Boosting على أرقام الحركة','ما ندرّب على الصور نفسها. YOLO يطلع نقاط الجسم، ونحوّلها لأرقام، والنموذج يتعلّم منها. هذا أسرع ويحتاج بيانات أقل.','The model learns from body movement numbers, not from raw images.'],
+ ['السقوط: 6 من 9 مقابل 1 من 9','على شخص ما شافه النموذج (Subject 4): النموذج كشف 6 سقطات من 9، والقواعد اليدوية 1 بس. وإنذار كاذب في فيديو واحد بس من 18 فيديو عادي، و 92% من تنبيهاته كانت صحيحة. AUC = 0.965.','On a new person, the model found 6 of 9 falls. The rules found only 1.'],
+ ['المشاجرة: 63 من 67 مقابل 43','على 117 فيديو ما شافها: النموذج كشف 63 مشاجرة من 67، والقواعد 43. وإنذار كاذب في 20 من 50 فيديو عادي. AUC = 0.876، والحد 0.61.','The model found 63 of 67 fights. The rules found 43.'],
+ ['اخترنا الحد بعقل','الحد يوازن بين «ما يفوتنا شيء» و«ما نزعج المناوب». اخترناه بحيث يمسك أكثر حوادث بأقل إنذارات كاذبة، والقرار الأخير للمناوب.','We chose the limit to find the most incidents with the fewest false alarms.']],
+extra:'<h4 class="sub">الحد بالمربعات: كل مربع فيديو</h4><p class="mute" style="font-size:15px">اضغط على الحد، وشوف كيف يتغير الأخضر فوق والأحمر تحت.</p><div class="sq"><div class="sqbtn"><button data-k="17">الحد 17%</button><button data-k="61">الحد 61% (المعتمد)</button></div><p class="sqh">67 فيديو فيها مشاجرة: <span class="lg"><i style="background:#2f9e6e"></i>مسكها</span> <span class="lg"><i class="miss"></i>فاتته</span></p><div class="sqg g1"></div><p class="sqt t1"></p><p class="sqh">50 فيديو عادي: <span class="lg"><i style="background:#d9534f"></i>أطلق تنبيه غلط</span> <span class="lg"><i class="okc"></i>ما أزعج</span></p><div class="sqg g2"></div><p class="sqt t2"></p></div>',
+wire:root => {
+  const S = {17: {c: 65, f: 29}, 61: {c: 63, f: 20}}, box = root.querySelector('.sq');
+  const draw = k => {
+    const s = S[k];
+    box.querySelector('.g1').innerHTML = Array.from({length: 67}, (_, i) => '<i class="' + (i < s.c ? 'hit' : 'miss') + '"></i>').join('');
+    box.querySelector('.g2').innerHTML = Array.from({length: 50}, (_, i) => '<i class="' + (i < s.f ? 'bad' : 'okc') + '"></i>').join('');
+    box.querySelector('.t1').textContent = 'مسك ' + s.c + ' من 67، وفاتته ' + (67 - s.c) + '.';
+    box.querySelector('.t2').textContent = 'غلط في ' + s.f + ' من 50، وصح في ' + (50 - s.f) + '.';
+    box.querySelectorAll('.sqbtn button').forEach(b => b.classList.toggle('on', b.dataset.k == k));
+  };
+  box.querySelector('.sqbtn').addEventListener('click', e => { const b = e.target.closest('button'); if (b) draw(b.dataset.k); });
+  draw(61);
+},
+code:[
+ {f:'training/common.py', sub:'367 سطر: قلب التدريب', p:['training/common.py'], rows:[
+  'الاستخراج',
+  ['find_videos() / VIDEO_EXT','يلقى كل الفيديوهات في المجلد (mp4، و avi، و mov...).'],
+  ['cache_file()','اسم ملف الأرقام لكل فيديو في training/cache. عشان إذا وقف الاستخراج، يكمّل من مكانه.'],
+  ['VideoPoser','نفس YOLO ونفس فلتر الإنسان اللي في النظام، عشان التدريب يطابق التشغيل.'],
+  ['frames()','يقرأ الفيديو، ويرجّع الأشخاص الحقيقيين في كل صورة (صورة من كل صورتين عشان السرعة).'],
+  ['_reset_tracker()','يبدأ تتبعًا جديدًا لكل فيديو، عشان أرقام الأشخاص ما تختلط بين الفيديوهات.'],
+  ['run_extraction()','يمر على الفيديوهات اللي ما خلصت، ويحفظ أرقام كل واحد، ويطبع كم باقي.'],
+  ['load_cache()','يجمع أرقام كل الفيديوهات في جدول واحد، ويعرف كل رقم من أي فيديو.'],
+  'التدريب والاختبار',
+  ['clip_level()','يحسب النتيجة على مستوى الفيديو: كم حادثة اكتشفها، وكم فيديو عادي طلع فيه إنذار كاذب.'],
+  ['_clip_f1()','رقم واحد يوازن بين الحوادث المكتشفة والإنذارات الكاذبة.'],
+  ['train_and_report()','يدرّب، ويختار الحد، ويقارن بالقواعد، ويحفظ النموذج والتقرير.',
+`tr, va = next(GroupShuffleSplit(test_size=0.2, random_state=0).split(X, y, groups))
+model = make().fit(X[tr], y[tr])
+prob = model.predict_proba(X[va])[:, 1]
+ths = np.linspace(0.05, 0.95, 91)
+if pick == "event":
+    scores = [_clip_f1(clip_level(yv, (prob >= t).astype(int), gv)) for t in ths]
+best = float(np.median(tied))`,
+   [['1','يقسم البيانات: 80% تدريب و 20% اختبار. groups تضمن إن الفيديو الواحد كله في جهة وحدة، ما ينقسم بين التدريب والاختبار.'],['2','يدرّب النموذج على جزء التدريب.'],['3','يخلي النموذج يعطي نسبة لكل لقطة من جزء الاختبار.'],['4','يجرب 91 حدًا: من 5% إلى 95%.'],['5 و 6','لكل حد يحسب النتيجة على مستوى الفيديو، يعني الحوادث المكتشفة مقابل الإنذارات الكاذبة.'],['7','ياخذ أفضل حد. وإذا تساوى أكثر من حد، ياخذ اللي في النص.']],
+   'نخبي 20% من الفيديوهات عن النموذج، وندرّبه على الباقي. بعدين نمتحنه على المخبّاة، ونجرب كل الحدود، ونختار الحد اللي يعطي أفضل توازن.'],
+  ['make()','إعدادات النموذج: HistGradientBoosting، و 400 شجرة، و class_weight="balanced" عشان الحالات النادرة تاخذ وزنها.'],
+  ['_importance()','أي الأرقام أهم للنموذج. يطلع في التقرير.']]},
+ {f:'rules/fall_features.py', sub:'147 سطر: أرقام السقوط', p:['rules/fall_features.py'], rows:[
+  ['FALL_FEATURES','أسماء الـ 15 رقمًا: زاوية الجذع في البداية والنهاية، وشكل المربع، وسرعة نزول الورك والرأس...'],
+  ['frame_stats()','أرقام صورة وحدة: زاوية الجذع، وعرض المربع على طوله، ومكان الورك والرأس.'],
+  ['window_features()','من آخر ثانيتين: يطلع الـ 15 رقمًا.',
+`a_s, a_e = _nanmean(ang[s]), _nanmean(ang[e])
+float(hip[e].mean() - hip[s].mean()) / scale,
+float(hip_v.max()),
+float(h[e].mean() / max(h[s].mean(), 1.0)),`,
+   [['1','زاوية الجذع في أول الثانيتين وآخرها. الواقف قريب من 0، والممدد قريب من 90.'],['2','كم نزل الورك، مقسوم على طول الشخص.'],['3','أعلى سرعة نزول للورك. السقوط سريع، والجلوس هادي.'],['4','هل الطول قصر؟ الطول في الآخر مقسوم على الطول في البداية.']],
+   'نحوّل حركة ثانيتين إلى 15 رقمًا يفهمها النموذج: هل كان واقف وصار ممدد؟ وهل نزل بسرعة؟ وكل المسافات مقسومة على طول الشخص، عشان البعد عن الكاميرا ما يأثر.'],
+  ['_pt() / _mid() / _nanmean()','أدوات صغيرة: نقطة واضحة، ومنتصف نقطتين، ومتوسط بدون القيم الناقصة.'],
+  ['heuristic_fall()','القاعدة اليدوية القديمة على نفس الأرقام، عشان نقارن بها النموذج في التقرير.'],
+  ['PostureBuffer','يحفظ آخر ثانيتين لكل شخص، ويطلع الأرقام منها.']]},
+ {f:'rules/violence_features.py', sub:'145 سطر: أرقام المشاجرة', p:['rules/violence_features.py'], rows:[
+  ['FEATURE_NAMES','أسماء الـ 13 رقمًا: المسافة بين الشخصين، والتداخل، وسرعة اليدين والرجلين، والاقتراب...'],
+  ['iou()','كم يتداخل مربع الشخصين (من 0 إلى 1).'],
+  ['MotionBuffer','يحفظ آخر 3 ثوانٍ لكل شخص.'],
+  ['_steps()','لكل لحظة: سرعة اليدين، وسرعة الرجلين، وسرعة الجسم كله.',
+`r1, r2 = p1 - c1, p2 - c2
+v = np.linalg.norm(r2[idx][m] - r1[idx][m], axis=1).mean() / h / dt`,
+   [['1','نطرح مركز الجسم من نقاط اليدين، عشان نقيس حركة اليد نفسها، مو حركة الشخص وهو يمشي.'],['2','سرعة اليد = المسافة اللي تحركتها، مقسومة على طول الشخص وعلى الوقت.']],
+   'المشي العادي يحرك الجسم كله، واليد ما تتحرك كثير بالنسبة له. أما الضرب فاليد تتحرك بسرعة. وقسمنا على طول الشخص عشان القريب من الكاميرا والبعيد يتساوون.'],
+  ['pair_features()','يطلع الـ 13 رقمًا لشخصين في آخر ثانية ونص.'],
+  ['candidate_pairs()','يختار الأزواج القريبة بس، عشان ما نحسب لكل اثنين في الصورة.'],
+  ['heuristic_score()','المعادلة اليدوية: القرب × قوة حركة اليد. نستخدمها إذا ما فيه نموذج، وللمقارنة.']]},
+ {f:'training/extract_fall.py + extract_violence.py', sub:'227 سطر: من فيديو إلى أرقام', p:['training/extract_fall.py','training/extract_violence.py'], rows:[
+  'السقوط',
+  ['parse_falls() / read_csv_labels()','يقرأ ملفات CSV اللي مع البيانات: متى بدأ السقوط ومتى انتهى في كل فيديو.'],
+  ['items_of()','يجمع فيديوهات السقوط (Fall) والعادية (ADL) لكل شخص.'],
+  ['label_window()','يعطي كل ثانيتين علامة: 1 إذا فيها لحظة الارتطام بالأرض، و 0 عادية، ويتجاهل اللحظات اللي بعد السقوط على طول لأنها مو واضحة.'],
+  ['process() / main()','يمشي على الفيديو، وكل ربع ثانية ياخذ أرقام آخر ثانيتين مع علامتها.'],
+  'المشاجرة',
+  ['label_of()','يعرف العلامة من اسم المجلد: Violence = 1، و NonViolence = 0.'],
+  ['split_of()','إذا البيانات مقسومة مسبقًا لـ train و val، يستخدم تقسيمها.'],
+  ['items_of()','يجمع الفيديوهات ويحذف المكرر (بعض نسخ Kaggle فيها نفس المجلد مرتين).'],
+  ['process() / main()','كل نص ثانية ياخذ أرقام «أكثر زوج مشبوه» في الصورة.']]},
+ {f:'training/train_fall.py + train_violence.py', sub:'92 سطر: أمرا التدريب', p:['training/train_fall.py','training/train_violence.py'], rows:[
+  ['subject_split()','السقوط: يخلي Subject 4 كله للاختبار، لأنه شخص ما يشوفه النموذج أبدًا.'],
+  ['train_fall.py: main()','يدرّب نموذج السقوط، ويقارنه بالقاعدة اليدوية، ويختار الحد على مستوى الحادثة.'],
+  ['train_violence.py: main()','يدرّب نموذج المشاجرة، ويقارنه بالمعادلة اليدوية.',
+`baseline=lambda f: heuristic_score(f, 0.9, 1.6) >= 0.7,
+pick="event",  # pick the limit that finds the most fights with the fewest false alarms`,
+   [['1','baseline: المعادلة اليدوية اللي نقارن بها النموذج في التقرير (القرب 0.9، والطاقة 1.6، والحد 0.7).'],['2','pick="event": اختر الحد اللي يمسك أكثر مشاجرات بأقل إنذارات كاذبة. هذا التعديل اللي خلّى الحد يصير 0.61 بدل 0.17.']],
+   'هذا الأمر اللي شغّلناه مرتين. التغيير الوحيد بينهم سطر pick، وهو اللي نزّل الإنذارات الكاذبة من 29 إلى 20.']]},
+ {f:'tools/evaluate.py', sub:'149 سطر: امتحان النظام كامل', p:['tools/evaluate.py'], rows:[
+  ['EXPECTED','كل مجلد وش المفروض يطلع فيه: fight = مشاجرة، fall = سقوط، intrusion = دخول منطقة، normal = ولا شيء.'],
+  ['name_of()','اسم كل مجلد بالعربي للتقرير.'],
+  ['video_seconds()','طول الفيديو، عشان نحسب الإنذارات الكاذبة في الساعة.'],
+  ['main()','يشغّل النظام كامل على كل مقطع في data/eval (نفس الخط الحقيقي)، ويطلع جدولًا: نسبة الاكتشاف لكل نوع، والإنذارات الكاذبة في الساعة. والتقرير في data/eval_report.md.']]},
+ {f:'tests/test_trained_models.py + docs/training_guide.md', sub:'الاختبارات والدليل', p:['tests/test_trained_models.py','docs/training_guide.md'], rows:[
+  ['test_features_shape','الأرقام المستخرجة لها العدد الصحيح، وفيها الحالتين (0 و 1).'],
+  ['test_parse_gmdcsa_labels','قراءة أوقات السقوط من CSV صحيحة، والعلامات صحيحة.'],
+  ['test_violence_labels','العلامة من اسم المجلد صحيحة.'],
+  ['test_train_and_model_decides','يدرّب نموذجًا صغيرًا، ويتأكد إن النظام يستخدمه فعلًا.'],
+  ['test_auto_mode_without_model_uses_rules','إذا ما فيه نموذج، النظام يرجع للقواعد اليدوية وما يطيح.'],
+  ['docs/training_guide.md','دليل الفريق: تحميل البيانات، والاستخراج، والتدريب، وقراءة التقرير.']]}
+],
+qa:[
+ {qe:'What data did you use to train the models?',qa:'ما البيانات التي دربتم عليها النماذج؟',ae:'For falls we used GMDCSA-24. For fights we used the Real Life Violence dataset, with 1951 videos. Both are free and public.',aa:'للسقوط استخدمنا GMDCSA-24، وللمشاجرات Real Life Violence وفيه 1951 فيديو. الاثنتان مجانية وعامة.'},
+ {qe:'What kind of model did you train?',qa:'ما نوع النموذج الذي دربتموه؟',ae:'Gradient Boosting. It learns from numbers about body movement, not from the images. This is fast and needs less data.',aa:'Gradient Boosting، يتعلم من أرقام عن حركة الجسم وليس من الصور، وهذا سريع ويحتاج بيانات أقل.'},
+ {qe:'How did you test the fall model?',qa:'كيف اختبرتم نموذج السقوط؟',ae:'On a person the model never saw in training, Subject 4. The model found 6 of 9 falls. The rules found only 1.',aa:'على شخص لم يره النموذج في التدريب (Subject 4). النموذج كشف 6 سقطات من 9، والقواعد اكتشفت واحدة فقط.'},
+ {qe:'What are the fight model results?',qa:'ما نتائج نموذج المشاجرة؟',ae:'On 117 test videos, it found 63 of 67 fights. The rules found 43. It gave a false alarm in 20 of 50 normal videos.',aa:'على 117 فيديو اختبار، كشف 63 مشاجرة من 67 والقواعد 43، وأعطى إنذارًا كاذبًا في 20 من 50 فيديو عاديًا.'},
+ {qe:'Why is 20 of 50 false alarms OK?',qa:'لماذا 20 من 50 إنذارًا كاذبًا مقبول؟',ae:'The test counts a false alarm if only one moment is high. The live system needs one full second. Also, the operator checks every alert.',aa:'الاختبار يحسب الإنذار الكاذب لو لحظة واحدة فقط عالية، أما النظام فيحتاج ثانية كاملة، والمناوب يراجع كل تنبيه.'},
+ {qe:'What is the threshold, and how did you choose it?',qa:'ما هو الحد، وكيف اخترتموه؟',ae:'It is the score where we send an alert. We tried 91 values and chose the one that finds the most fights with the fewest false alarms: 0.61.',aa:'هو الدرجة التي نرسل عندها تنبيهًا. جربنا 91 قيمة واخترنا التي تكشف أكثر مشاجرات بأقل إنذارات كاذبة: 0.61.'},
+ {qe:'Why do training and live running use the same feature file?',qa:'لماذا يستخدم التدريب والتشغيل نفس ملف الخصائص؟',ae:'So the model sees the same numbers it learned from. If the numbers are different, the model makes mistakes.',aa:'حتى يرى النموذج نفس الأرقام التي تعلم منها، فلو اختلفت الأرقام سيخطئ النموذج.'},
+ {qe:'How can the system get better after you finish?',qa:'كيف يتحسن النظام بعد أن تنتهوا؟',ae:'Every alert the operator checks is saved with its raw clip. We export them and train again, so the false alarms become new lessons.',aa:'كل تنبيه يراجعه المناوب يُحفظ مع مقطعه الخام، فنصدّرها وندرب من جديد، فتصير الإنذارات الكاذبة دروسًا جديدة.'}]
+});
+LESSONS.push({
+id:'leader', o:0, title:'القائد: التكامل والتشغيل', dur:25,
+lead:'أنت <b>اللي يربط الأجزاء ببعض</b>: تشغّل النظام كامل بأمر واحد، وتفتح الكاميرات، وتمرر كل صورة على أجزاء الفريق بالترتيب الصحيح، وتملك ملف الإعدادات اللي يتحكم بكل شيء. وفي المناقشة أنت اللي يشرح الصورة الكاملة: كيف تمشي الصورة من الكاميرا إلى المناوب.',
+storyTitle:'قصة صورة واحدة: كيف تمر على الفريق كله',
+story:[
+ [0,'تشغّل النظام بأمر واحد','python main.py يقرأ الإعدادات، ويجهّز التخزين، ويفتح خطًا لكل كاميرا، ويشغّل الخادم على المنفذ 8000.','main.py · config/settings.yaml'],
+ [0,'تقرأ الصورة من الكاميرا','كاميرا اللابتوب، أو الجوال، أو كاميرا IP. وإذا انقطع البث، يعيد الاتصال بنفسه.','core/camera.py'],
+ [0,'تمرر الصورة على الفريق بالترتيب','process(): الكشف، ثم الفلتر، ثم القواعد، ثم الرسم، ثم التنبيهات. كل خطوة من عضو.','core/pipeline.py'],
+ [3,'العضو 3 يلقى الأشخاص ويقرر','YOLO والفلتر والقواعد الثلاث.',null],
+ [2,'العضو 2 يحفظ التنبيه','مع صورته ومقطعه وسجله.',null],
+ [0,'تنشر آخر صورة للبث','تحطها في FrameHub، والخادم ياخذها منه ويرسلها للمتصفح.','core/hub.py'],
+ [1,'العضو 1 يعرضها للمناوب','البث والتنبيه والأزرار.',null]],
+yes:['تشغيل النظام كامل (main.py)','خط المعالجة لكل كاميرا (pipeline)','ملف الإعدادات settings.yaml','الاختبار الشامل، وتنظيم الفريق والبروفة','تعرف وين كل جزء، ومين صاحبه'],
+no:['تفاصيل YOLO والقواعد (العضو 3)','تفاصيل الخادم وقاعدة البيانات (العضو 2)','تفاصيل الشاشة (العضو 1)، والتدريب (العضو 4)'],
+quiz:[
+ {q:'وش الدالة اللي تمرر الصورة الوحدة على كل أجزاء النظام بالترتيب؟',a:['main()','CameraPipeline.process()','refresh()'],r:1,fb:'process() في core/pipeline.py: الكشف، ثم الفلتر، ثم القواعد، ثم الرسم، ثم التنبيهات.'},
+ {q:'الإدارة تبي تخلي المنطقة المحظورة تنبّه بعد 3 ثوانٍ بدل 1.5. وش تغيّر؟',a:['rules/zone_intrusion.py','min_dwell_s في config/settings.yaml','index.html'],r:1,fb:'كل الأرقام في settings.yaml، فتتغير بدون ما نلمس الكود.'},
+ {q:'كاميرا الجوال انقطعت دقيقة. وش يصير؟',a:['النظام يطيح','يعيد الاتصال بنفسه، وينكتب الانقطاع في السجل','لازم نعيد التشغيل'],r:1,fb:'camera.py يعيد الاتصال، و pipeline يكتب camera_disconnected ثم camera_connected في السجل.'},
+ {q:'كيف تتأكد إن النظام كامل شغال قبل المناقشة؟',a:['تشغّله وتتمنى','python -m pytest: 41 اختبارًا، منها اختبار للخط كامل','تسأل الفريق'],r:1,fb:'test_full_pipeline يشغّل الخط كامل على فيديو، و test_local_storage_and_dashboard يشغّل الخادم.'}],
+files:[
+ ['main.py','نقطة البداية: يشغّل كل شيء.','k'],
+ ['core/pipeline.py','خط المعالجة لكل كاميرا: يمرر الصورة على الأجزاء.','k'],
+ ['config/settings.yaml','كل الإعدادات: الكاميرات، والنموذج، والفلتر، والقواعد، والتنبيهات، واللغة.','k'],
+ ['core/camera.py','قراءة الفيديو من أي مصدر، وإعادة الاتصال.','k'],
+ ['core/hub.py','مكان مشترك لآخر صورة من كل كاميرا.','k'],
+ ['core/config.py','يقرأ settings.yaml و zones.json والمفاتيح السرية من .env.','r'],
+ ['tests/test_system.py + conftest.py + helpers.py','اختبار النظام كامل، وأدوات الاختبارات للفريق.','r'],
+ ['requirements.txt + pyproject.toml','المكتبات المطلوبة، وإعدادات تنسيق الكود (black).','r'],
+ ['README.md + PROGRESS.md + docs/code_guide.md','وصف المشروع، وسجل التقدم، ودليل قراءة الكود.','r'],
+ ['core/__init__.py + dashboard/__init__.py + alerts/__init__.py','ملفات فاضية تخلي بايثون يعامل المجلد كحزمة.','r']],
+keys:[
+ ['النظام خط واحد، وكل محطة لعضو','الكاميرا، ثم الكشف والتتبع، ثم فلتر الإنسان، ثم القواعد، ثم التنبيهات والتخزين، ثم الخادم، ثم الشاشة، ثم قرار المناوب.','The system is one line: camera, detection, filter, rules, alerts, server, screen, operator.'],
+ ['كل كاميرا في خيط مستقل','كل كاميرا لها خط معالجة خاص ومتتبع خاص، فلو كاميرا تأخرت ما تأخر الباقي. والخادم في خيط ثالث.','Each camera runs in its own thread, so one slow camera does not stop the others.'],
+ ['كل شيء من ملف الإعدادات','الأرقام كلها في settings.yaml: الحدود، والمدد، والمناطق، واللغة. الإدارة تغيّرها بدون برمجة، وهذا جزء من الحوكمة.','All numbers are in one settings file. The admin can change them without code.'],
+ ['يشتغل على لابتوب واحد بدون إنترنت','Windows، وكرت Intel Iris Xe، و OpenVINO. والبيانات تبقى داخل الجهاز، والتخزين السحابي اختياري.','It runs on one laptop with no internet. The data stays inside.'],
+ ['مختبر','41 اختبارًا تنجح كلها، منها اختبار يشغّل الخط كامل على فيديو ويتأكد إن التنبيه انحفظ ومقطعه انكتب.','We have 41 tests, and they all pass. One test runs the full system on a video.']],
+code:[
+ {f:'main.py', sub:'128 سطر: التشغيل', p:['main.py'], rows:[
+  ['setup_logging()','شكل الرسائل في cmd، ويسكّت رسائل المكتبات المزعجة.'],
+  ['main()','يشغّل النظام كامل.',
+`cfg = load_config(resolve(args.config))
+storage = make_storage(cfg)
+hub = FrameHub()
+for cam in cameras:
+    det = make_detector(cfg)  # each camera has its own tracker
+    pipelines.append(CameraPipeline(cam, cfg, det, storage, hub))
+for p in pipelines:
+    p.start()
+threading.Thread(target=run_dashboard, args=(storage, hub, ...), daemon=True).start()`,
+   [['قبلها','أسطر مختارة من main()، وحذفنا بينها أسطرًا للاختصار.'],['1','يقرأ ملف الإعدادات.'],['2','يجهّز التخزين: SQLite أو Supabase حسب الإعدادات.'],['3','ينشئ المكان المشترك للصور.'],['4 إلى 6','لكل كاميرا: كاشف خاص (عشان التتبع ما يختلط)، وخط معالجة خاص.'],['7 و 8','يشغّل كل خط في خيط مستقل.'],['9','يشغّل الخادم (العضو 2) في خيط ثاني. (... تعني قيمًا حذفناها للاختصار: العنوان والمنفذ والإعدادات.)']],
+   'مثل مدير مصنع يفتح الصباح: يقرأ التعليمات، ويجهّز المخزن، ويشغّل خط إنتاج لكل كاميرا، ويفتح شباك الخدمة (الخادم).'],
+  ['--source / --loop / --show / --no-dashboard','خيارات التشغيل: فيديو بدل الكاميرا، وتكرار الفيديو للعرض، ونافذة معاينة، وبدون خادم.'],
+  ['system_started / system_stopped','يكتب في السجل متى اشتغل النظام ومتى وقف.']]},
+ {f:'core/pipeline.py', sub:'153 سطر: خط المعالجة', p:['core/pipeline.py'], rows:[
+  ['PRIORITY','ترتيب الحالات: عادي، ثم تحت المراقبة، ثم تنبيه.'],
+  ['CameraPipeline.__init__()','يجهّز لكل كاميرا: القواعد، والفلتر، ومدير التنبيهات، ويسجّلها في FrameHub.'],
+  ['process()','قلب النظام: صورة وحدة تمر على الكل.',
+`detections = self.detector(frame)
+persons, rejected = self.human_filter(detections, ts, frame.shape[0])
+for rule in self.rules:
+    events += rule.update(persons, ts, frame.shape)
+annotated = draw_frame(frame, persons, states, self.zones, self.id, self.fps, rejected=rejected)
+jpeg = self.alerts.add_frame(ts, annotated, frame)
+self.hub.publish(self.id, jpeg, self.fps, len(persons))
+if events:
+    self.alerts.handle(events, jpeg)`,
+   [['قبلها','أسطر مختارة من process()، وحذفنا بينها أسطرًا قليلة للاختصار.'],['1','العضو 3: YOLO يلقى الأشخاص.'],['2','العضو 3: الفلتر يرجّع البشر الحقيقيين، والمرفوضين مع السبب.'],['3 و 4','العضو 3: كل قاعدة (منطقة، وسقوط، ومشاجرة) تشوف الأشخاص وترجّع الحوادث.'],['5','العضو 3: يرسم المربعات والحالات على الصورة.'],['6','العضو 2: يحفظ الصورة مؤقتًا عشان المقطع، ويرجّعها JPEG.'],['7','أنت: تنشر الصورة للبث المباشر.'],['8 و 9','العضو 2: إذا فيه حوادث، يحوّلها تنبيهات ويحفظها.']],
+   'هذي الأسطر التسعة هي المشروع كله باختصار. كل سطر يستدعي شغل عضو، وأنت اللي رتبتهم.'],
+  ['run()','يفتح الكاميرا، ويقرأ صورة ورا صورة ويمررها على process، ويحسب السرعة (FPS). وإذا ما انفتحت الكاميرا يحاول بعد 3 ثوانٍ.'],
+  ['_set_online()','يكتب في السجل لما الكاميرا تتصل أو تنقطع، مرة وحدة بس، مو مع كل صورة.'],
+  ['start() / stop()','يشغّل الخط في خيط مستقل، ويوقفه.']]},
+ {f:'config/settings.yaml', sub:'97 سطر: الإعدادات', p:['config/settings.yaml'], rows:[
+  ['language','لغة الشاشة: ar أو en.'],
+  ['storage','مكان التخزين: local (الجهاز) أو supabase (السحابة).'],
+  ['model','YOLO: الملف، وحجم الصورة 640، وأقل ثقة 0.4، والجهاز auto.'],
+  ['cameras','الكاميرات: الرقم، والاسم، والمصدر (0 كاميرا اللابتوب، أو ملف، أو رابط).'],
+  ['person_filter','حدود فلتر الإنسان: الثقة 0.6، و 8 نقاط، وثانية ثبات...'],
+  ['rules','القواعد: المنطقة 1.5 ثانية، والسقوط confirm_s ثانية، والمشاجرة sustain_s ثانية، و mode: auto يستخدم النموذج إذا موجود.',
+`zone:
+  min_dwell_s: 1.5        # seconds inside the zone before an alert
+fall:
+  mode: auto
+  confirm_s: 1.0          # after the model says "fall", the person must not get up in this time
+violence:
+  mode: auto
+  sustain_s: 1.0          # seconds the high score must last before an alert`,
+   [['قبلها','أسطر مختارة من قسم rules، وبينها إعدادات ثانية.'],['2','المنطقة: لازم يبقى داخلها ثانية ونص.'],['4','auto: إذا ملف النموذج موجود في models يستخدمه، وإلا يستخدم الطريقة اليدوية.'],['5','السقوط: بعد ما النموذج يقول «طاح»، ننتظر ثانية. إذا ما قام، تنبيه.'],['8','المشاجرة: الدرجة لازم تبقى فوق الحد ثانية كاملة.']],
+   'هنا «سياسة التنبيه» كلها. النموذج يكتشف، وهذي الأرقام تقرر متى ينطلق التنبيه. والإدارة تغيّرها بدون برمجة.'],
+  ['alerts','التنبيهات: منع التكرار 15 ثانية، والمقطع 5 ثوانٍ قبل و 5 بعد، وحفظ نسخة خام للتدريب.'],
+  ['learning','بعد كم مثال مراجَع (50) نقترح تدريبًا جديدًا.'],
+  ['dashboard','الخادم: العنوان 127.0.0.1 والمنفذ 8000.']]},
+ {f:'core/camera.py', sub:'102 سطر: قراءة الفيديو', p:['core/camera.py'], rows:[
+  ['VideoSource.__init__()','يعرف نوع المصدر: رقم (كاميرا)، أو ملف، أو رابط (rtsp أو http)، ويفتحه.'],
+  ['_open()','يفتح المصدر. وعلى Windows يفتح كاميرا اللابتوب بطريقة أسرع (CAP_DSHOW).'],
+  ['_reader()','للبث المباشر: خيط يقرأ دائمًا آخر صورة، فما يتراكم تأخير. وإذا فشل 30 مرة ورا بعض، يعيد الاتصال.'],
+  ['read()','يرجّع الصورة ووقتها. للملف: بسرعة الفيديو الطبيعية. وإذا ما وصلت صورة 3 ثوانٍ يرجّع «ما فيه صورة».'],
+  ['release()','يقفل المصدر.']]},
+ {f:'core/hub.py', sub:'49 سطر: آخر صورة', p:['core/hub.py'], rows:[
+  ['FrameHub','مكان مشترك: خط الكاميرا يكتب فيه، والخادم يقرأ منه. فيه قفل lock عشان ما يكتبون ويقرون بنفس اللحظة.'],
+  ['register()','يسجّل كاميرا جديدة.'],
+  ['publish()','يحفظ آخر صورة، والسرعة، وعدد الأشخاص.'],
+  ['set() / get()','معلومات إضافية (الجهاز، والنماذج)، وقراءة آخر صورة.'],
+  ['cameras()','قائمة الكاميرات. والكاميرا اللي ما وصل منها شيء 5 ثوانٍ تنحسب منقطعة.']]},
+ {f:'core/config.py', sub:'47 سطر: قراءة الإعدادات', p:['core/config.py'], rows:[
+  ['load_env()','يقرأ المفاتيح السرية من ملف .env (لـ Supabase). الملف ما ينرفع للمستودع.'],
+  ['load_config()','يقرأ settings.yaml، ويضيف المناطق، ويختار اللغة.'],
+  ['load_zones()','يقرأ config/zones.json.'],
+  ['resolve()','يحوّل المسارات لمسار كامل من مجلد المشروع.']]},
+ {f:'tests/test_system.py + conftest.py + helpers.py', sub:'الاختبار الشامل', p:['tests/test_system.py','tests/conftest.py','tests/helpers.py'], rows:[
+  ['test_full_pipeline','يشغّل الخط كامل على فيديو صغير بكاشف وهمي: يتأكد إن تنبيه المنطقة انحفظ، والمقطع انكتب، والسجل فيه «اتصال كاميرا» ثم «تنبيه».'],
+  ['test_local_storage_and_dashboard','يشغّل الخادم الحقيقي ويجرّب الروابط.'],
+  ['conftest.py','يخلي الاختبارات تلقى ملفات المشروع.'],
+  ['helpers.py: make_person() / punch()','يصنع أشخاصًا وهميين (واقف أو ممدد)، وحركة ضرب، للاختبارات.']]},
+ {f:'المشروع نفسه', sub:'ملفات التنظيم', p:['requirements.txt','pyproject.toml','README.md','PROGRESS.md','docs/code_guide.md','core/__init__.py','dashboard/__init__.py','alerts/__init__.py'], rows:[
+  ['requirements.txt','المكتبات: ultralytics و openvino و opencv و starlette و uvicorn و scikit-learn وغيرها. تتثبت بأمر pip install -r requirements.txt.'],
+  ['pyproject.toml','إعدادات black و ruff: طول السطر 100.'],
+  ['README.md','وصف المشروع وطريقة التشغيل.'],
+  ['PROGRESS.md','وين وصلنا، والخطة، وسجل يومي.'],
+  ['docs/code_guide.md','دليل قراءة الكود بالترتيب، ورحلة الصورة الوحدة.'],
+  ['core/__init__.py / dashboard/__init__.py / alerts/__init__.py','ملفات فاضية: تخلي بايثون يعامل المجلد كحزمة يقدر يستورد منها.']]}
+],
+qa:[
+ {qe:'Can you explain how your system works, from the camera to the operator?',qa:'هل تشرح كيف يعمل نظامكم من الكاميرا إلى المناوب؟',ae:'The camera sends frames. YOLO finds people and body points. A filter keeps real people. Three rules check for falls, fights and restricted zones. The server saves the alert, and the operator checks it on the screen.',aa:'الكاميرا ترسل الصور، YOLO يجد الأشخاص ونقاط الجسم، والفلتر يبقي البشر الحقيقيين، وثلاث قواعد تفحص السقوط والمشاجرة والمنطقة، والخادم يحفظ التنبيه، والمناوب يراجعه على الشاشة.'},
+ {qe:'How does the system work with many cameras?',qa:'كيف يعمل النظام مع عدة كاميرات؟',ae:'Each camera has its own pipeline and its own tracker in a separate thread. So one slow camera does not stop the others.',aa:'لكل كاميرا خط معالجة ومتتبع خاص في خيط مستقل، فلو تأخرت كاميرا لا تتأخر الباقية.'},
+ {qe:'What happens if a camera stops?',qa:'ماذا يحدث إذا توقفت كاميرا؟',ae:'The system tries to connect again by itself. It also writes "camera disconnected" in the audit log, and the screen shows the camera is offline.',aa:'النظام يحاول الاتصال من جديد بنفسه، ويكتب «انقطاع كاميرا» في السجل، والشاشة تبيّن أن الكاميرا غير متصلة.'},
+ {qe:'Can the admin change how the system works without code?',qa:'هل تستطيع الإدارة تغيير عمل النظام بدون برمجة؟',ae:'Yes. All numbers are in one settings file: the time limits, the zones, the cameras and the language.',aa:'نعم. كل الأرقام في ملف إعدادات واحد: المدد، والمناطق، والكاميرات، واللغة.'},
+ {qe:'Does the system need the internet?',qa:'هل يحتاج النظام إلى الإنترنت؟',ae:'No. It runs on one laptop with an Intel graphics card. The data stays inside the building.',aa:'لا. يعمل على لابتوب واحد بكرت Intel، والبيانات تبقى داخل المنشأة.'},
+ {qe:'How did you test the whole system?',qa:'كيف اختبرتم النظام كاملًا؟',ae:'We have 41 automatic tests. One test runs the full pipeline on a video and checks the alert, the clip and the audit log.',aa:'عندنا 41 اختبارًا آليًا، أحدها يشغّل الخط كاملًا على فيديو ويتأكد من التنبيه والمقطع والسجل.'},
+ {qe:'How did you split the work in the team?',qa:'كيف قسمتم العمل في الفريق؟',ae:'Each member owns one part: the screen, the server, the AI models, and the training and tests. I connect the parts and run the full system.',aa:'كل عضو يملك جزءًا: الشاشة، والخادم، والنماذج، والتدريب والاختبارات، وأنا أربط الأجزاء وأشغّل النظام كاملًا.'},
+ {qe:'What would you add with more time?',qa:'ماذا ستضيفون لو كان عندكم وقت أكثر؟',ae:'A button to send the response team, with the response time. And more training with our own videos from the operator decisions.',aa:'زر لإرسال فريق الاستجابة مع قياس زمن الاستجابة، وتدريب إضافي بمقاطعنا من قرارات المناوب.'}]
+});
+
+{
+  const ALL = ["PROGRESS.md", "README.md", "alerts/__init__.py", "alerts/clips.py", "alerts/manager.py", "config/settings.yaml", "config/staff.yaml", "config/zones.json", "core/__init__.py", "core/audit.py", "core/camera.py", "core/config.py", "core/detector.py", "core/draw.py", "core/filters.py", "core/hub.py", "core/i18n.py", "core/pipeline.py", "core/staff.py", "core/types.py", "dashboard/__init__.py", "dashboard/app.py", "dashboard/models_info.py", "dashboard/static/index.html", "dashboard/static/pv.css", "docs/code_guide.md", "docs/supabase_setup.md", "docs/training_guide.md", "locales/ar.json", "locales/en.json", "main.py", "pyproject.toml", "requirements.txt", "rules/__init__.py", "rules/base.py", "rules/fall.py", "rules/fall_features.py", "rules/violence.py", "rules/violence_features.py", "rules/zone_intrusion.py", "storage/__init__.py", "storage/base.py", "storage/local.py", "storage/memory.py", "storage/supabase_store.py", "tests/conftest.py", "tests/helpers.py", "tests/test_archive_learning.py", "tests/test_audit.py", "tests/test_human_filter.py", "tests/test_rules.py", "tests/test_system.py", "tests/test_trained_models.py", "tools/draw_zones.py", "tools/evaluate.py", "tools/export_learning.py", "tools/reset_data.py", "training/common.py", "training/extract_fall.py", "training/extract_violence.py", "training/train_fall.py", "training/train_violence.py"];
+  const owner = {}, ownerName = {};
+  LESSONS.forEach(L => L.code.forEach(c => c.p.forEach(p => { (owner[p] = owner[p] || []).push(L); })));
+  const ok = ALL.filter(f => owner[f] && owner[f].length === 1).length;
+  const none = ALL.filter(f => !owner[f]).length, dup = ALL.filter(f => owner[f] && owner[f].length > 1).length;
+  const word = n => n === 0 ? 'لا يوجد' : n;
+  document.getElementById('covk').innerHTML =
+    '<div><span>الملفات المشروحة</span><b class="' + (ok === ALL.length ? 'ok' : 'bad') + '">' + ok + ' من ' + ALL.length + '</b></div>'
+    + '<div><span>ملفات بلا مسؤول</span><b class="' + (none ? 'bad' : 'ok') + '">' + word(none) + '</b></div>'
+    + '<div><span>ملفات لها أكثر من مسؤول</span><b class="' + (dup ? 'bad' : 'ok') + '">' + word(dup) + '</b></div>';
+  document.getElementById('covm').innerHTML = [1, 2, 3, 4, 0].map(o => {
+    const L = LESSONS.find(x => x.o === o), n = L.code.reduce((s, c) => s + c.p.length, 0);
+    const fns = L.code.reduce((s, c) => s + c.rows.filter(r => typeof r !== 'string').length, 0);
+    return '<a href="#' + L.id + '" style="--pc:' + LC[o] + '"><span data-who="' + o + '">' + LWHO[o] + '</span><b>' + n + (n > 10 ? ' ملفًا' : ' ملفات') + '</b><span>' + fns + ' عنصرًا مشروحًا</span></a>';
+  }).join('');
+  const own = L => '<a class="own" href="#' + L.id + '" style="--pc:' + LC[L.o] + '"><i></i><span data-who="' + L.o + '">' + LWHO[L.o] + '</span></a>';
+  const M3 = LESSONS.find(l => l.o === 3), M4 = LESSONS.find(l => l.o === 4);
+  document.getElementById('covmodels').innerHTML = '<tr><th>النموذج أو الأداة</th><th>وظيفته</th><th>مصدره</th><th>المسؤول</th></tr>'
+    + [['YOLO11n-Pose','يحدد الأشخاص و 17 نقطة في الجسم','جاهز، مدرّب مسبقًا على COCO',own(M3)],
+       ['نموذج السقوط','يقرر: طاح أو لا، من حركة ثانيتين (15 رقمًا)','دربناه على GMDCSA-24',own(M3) + ' (التشغيل) و ' + own(M4) + ' (التدريب)'],
+       ['نموذج المشاجرة','يقرر: مشاجرة أو لا، من حركة شخصين (13 رقمًا)','دربناه على Real Life Violence',own(M3) + ' (التشغيل) و ' + own(M4) + ' (التدريب)'],
+       ['ByteTrack','يعطي كل شخص رقمًا ثابتًا','جاهز مع YOLO',own(M3)],
+       ['OpenVINO','يسرّع النموذج على كرت Intel','من شركة Intel',own(M3)]]
+      .map(r => '<tr><td>' + esc(r[0]) + '</td><td style="direction:rtl;text-align:start;font:inherit">' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>' + r[3] + '</td></tr>').join('');
+  const byDir = {};
+  ALL.forEach(f => { const d = f.includes('/') ? f.slice(0, f.lastIndexOf('/') + 1) : '/'; (byDir[d] = byDir[d] || []).push(f); });
+  document.getElementById('covt').innerHTML = '<tr><th>الملف</th><th>المسؤول</th><th>مشروح في صفحته</th></tr>' + Object.keys(byDir).sort().map(d =>
+    '<tr class="dir"><td colspan="3">' + esc(d) + '</td></tr>' + byDir[d].map(f => {
+      const o = owner[f] || [];
+      return '<tr><td>' + esc(f) + '</td><td>' + (o.map(own).join(' و ') || '<span class="bad">لا يوجد</span>') + '</td><td>' + (o.length === 1 ? '<span class="ok">✓ نعم</span>' : '<span class="bad">✗ لا</span>') + '</td></tr>';
+    }).join('')).join('');
+}
+
+document.getElementById('lessons').innerHTML = LESSONS.map(lessonHtml).join('');
+LESSONS.forEach(wireLesson);
+const V = ['home','start','survey','admin','strategy','roles','coverage','governance'].concat(LESSONS.map(l => l.id));
+function route(){
+  let h = location.hash.slice(1) || 'home';
+  if (h === 'system') h = 'home';
+  if (!V.includes(h)) h = 'home';
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + h));
+  const navH = LESSONS.some(l => l.id === h) ? 'roles' : ['survey','admin'].includes(h) ? 'start' : h;
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + navH));
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', route); route();
+
+/* ---------- Team: survey, member codes, leader page (data in Supabase) ---------- */
+const SB = {url: 'https://sxnemnbiauypxvqyvfmb.supabase.co', key: 'sb_publishable_G4mAdNRFoP5tuf5K37lwRA_mzKU32Kk'};
+const HAS_DB = /^https?:\/\//.test(SB.url) && SB.key.length > 20;
+const ROLE_O = {fe: 1, be: 2, ai: 3, tr: 4};
+const ROLE_T = {fe: 'الواجهات', be: 'الباك اند', ai: 'النماذج والرؤية', tr: 'التدريب والاختبارات'};
+const ERR = {pin: 'رقم القائد غير صحيح.', name: 'اكتب اسمك (حرفين على الأقل).', full: 'الاستبيان مقفل: وصل عدد الأعضاء للحد.'};
+async function rpc(fn, args) {
+  const r = await fetch(SB.url.replace(/\/$/, '') + '/rest/v1/rpc/' + fn, {method: 'POST', headers: Object.assign({apikey: SB.key, 'Content-Type': 'application/json'}, SB.key.startsWith('eyJ') ? {Authorization: 'Bearer ' + SB.key} : {}), body: JSON.stringify(args || {})});
+  const d = await r.json().catch(() => null);
+  if (!r.ok) throw new Error((d && d.message) || 'net');
+  return d;
+}
+const say = (e, fallback) => ERR[e.message] || (e.message === 'net' || e.name === 'TypeError' ? 'ما قدرنا نوصل لقاعدة البيانات. تأكد من الإنترنت وجرّب مرة ثانية.' : fallback);
+const busy = (b, on) => b.setAttribute('aria-busy', on ? 'true' : 'false');
+const store = {get: k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+document.querySelectorAll('[data-nodb]').forEach(n => n.hidden = HAS_DB);
+
+/* Names: show real names in place of «العضو 1» */
+const NAMES = {};
+window.PV_NAMES = NAMES;
+function applyNames() {
+  document.querySelectorAll('[data-who]').forEach(el => {
+    const o = +el.dataset.who, n = NAMES[o];
+    if (!el.dataset.def) el.dataset.def = el.textContent;
+    el.textContent = n || el.dataset.def;
+    if (n) el.title = LWHO[o]; else el.removeAttribute('title');
+  });
+}
+async function loadTeam() {
+  if (!HAS_DB) return;
+  try {
+    const t = await rpc('pv_team');
+    Object.keys(NAMES).forEach(k => delete NAMES[k]);
+    if (t.leader) NAMES[0] = t.leader;
+    (t.members || []).forEach(m => { if (m.role) NAMES[ROLE_O[m.role]] = m.name; });
+    applyNames();
+  } catch (e) {}
+}
+
+/* The member bar at the top */
+function paintMe() {
+  const me = store.get('pv-me'), bar = document.getElementById('meBar'), box = document.getElementById('meIn');
+  if (!me) { bar.classList.remove('on'); return; }
+  const o = me.role ? ROLE_O[me.role] : null;
+  bar.style.setProperty('--pc', o ? LC[o] : 'var(--main)');
+  box.innerHTML = '<span>مرحبًا ' + esc(me.name) + '.</span>' + (o ? '<span>دورك: <b>' + ROLE_T[me.role] + '</b>. <a href="#member-' + o + '">افتح درسك</a></span>' : '<span>دورك يتحدد لما يخلص باقي الفريق الاستبيان. ادخل بعدين برقمك.</span>') + '<button type="button" id="meOut">خروج</button>';
+  document.getElementById('meOut').onclick = () => { store.set('pv-me', null); paintMe(); location.hash = '#start'; };
+  bar.classList.add('on');
+}
+async function login(code) {
+  const me = await rpc('pv_login', {p_code: code});
+  if (!me) throw new Error('code');
+  store.set('pv-me', {code, name: me.name, role: me.role});
+  paintMe();
+  return me;
+}
+document.getElementById('loginF').addEventListener('submit', async e => {
+  e.preventDefault();
+  const c = document.getElementById('loginCode').value.trim(), err = document.getElementById('loginErr'), b = e.target.querySelector('button');
+  err.textContent = '';
+  if (!/^\d{4}$/.test(c)) { err.textContent = 'رقم الدخول 4 أرقام.'; return; }
+  if (!HAS_DB) { err.textContent = 'الربط مع قاعدة البيانات ما تم بعد.'; return; }
+  busy(b, true);
+  try { const me = await login(c); location.hash = me.role ? '#member-' + ROLE_O[me.role] : '#start'; }
+  catch (x) { err.textContent = x.message === 'code' ? 'ما لقينا هذا الرقم. تأكد منه.' : say(x, 'صار خطأ. جرّب مرة ثانية.'); }
+  busy(b, false);
+});
+document.getElementById('loginCode').addEventListener('input', () => document.getElementById('loginErr').textContent = '');
+
+/* Survey */
+const SQ = [
+ {k: 'q1', t: 'لو عندك ساعتين للمشروع، وش تحب تسوي؟', type: 'one', o: [['fe', 'أرتّب شكل شاشة وأخليها واضحة وحلوة'], ['be', 'أكتب منطقًا يحفظ البيانات ويتحقق منها'], ['ai', 'أفهم كيف الكمبيوتر «يشوف» الصورة'], ['tr', 'أجرّب وأقيس وأقارن أرقامًا']]},
+ {k: 'q2', t: 'وش جرّبت قبل؟', hint: 'اختر كل اللي جربته، ولو شوي. وإذا ما جربت شيء، خلّها فاضية.', type: 'many', grid: true, o: [['html', 'HTML و CSS'], ['js', 'JavaScript'], ['py', 'Python'], ['db', 'قواعد البيانات (SQL)'], ['cv', 'الصور و OpenCV'], ['stats', 'Excel والإحصاء'], ['ml', 'تعلّم الآلة']]},
+ {k: 'q3', t: 'كم ثقتك في Python؟', type: 'scale'},
+ {k: 'q4', t: 'كم ثقتك في HTML و CSS و JavaScript؟', type: 'scale'},
+ {k: 'q5', t: 'تحب الرياضيات والأرقام والجداول؟', type: 'scale', words: ['ما أحبها', 'شوي', 'أحبها', 'أحبها كثير']},
+ {k: 'q6', t: 'تفضّل شغلًا…', type: 'one', o: [['fe', 'تشوف نتيجته بعينك على الشاشة'], ['be', 'يشتغل في الخلفية، ويكون مضبوطًا وآمنًا'], ['ai', 'يحل مشكلة ذكية'], ['tr', 'كله تجارب ومقارنات']]},
+ {k: 'q7', t: 'في المناقشة، تحب تشرح…', type: 'one', o: [['fe', 'شكل الشاشة وتجربة المناوب'], ['be', 'الأمان وحفظ البيانات'], ['ai', 'كيف الذكاء الاصطناعي يكتشف الحادثة'], ['tr', 'النتائج والدقة والأرقام']]},
+ {k: 'q8', t: 'كم ساعة تقدر تعطي المشروع في الأسبوع؟', hint: 'للمعلومية بس، وما تأثر على الدور.', type: 'one', o: [['lt3', 'أقل من 3 ساعات'], ['3to6', 'من 3 إلى 6 ساعات'], ['gt6', 'أكثر من 6 ساعات']]}
+];
+const SCALE = ['ما أعرفها', 'شوي', 'زين', 'ممتاز'];
+document.getElementById('sQs').innerHTML = SQ.map((q, i) => {
+  const opts = q.type === 'scale' ? (q.words || SCALE).map((w, j) => [String(j + 1), (j + 1) + '. ' + w]) : q.o;
+  const t = q.type === 'many' ? 'checkbox' : 'radio';
+  return '<fieldset class="sq2" id="f-' + q.k + '"><legend>' + (i + 1) + '. ' + esc(q.t) + '</legend>' + (q.hint ? '<p class="hint">' + esc(q.hint) + '</p>' : '')
+    + '<div class="chs' + (q.grid ? ' grid' : q.type === 'scale' ? ' row' : '') + '">' + opts.map(([v, l]) => '<label><input type="' + t + '" name="' + q.k + '" value="' + v + '">' + esc(l) + '</label>').join('') + '</div><p class="err" id="e-' + q.k + '"></p></fieldset>';
+}).join('');
+const sForm = document.getElementById('survey');
+sForm.addEventListener('change', e => { const f = e.target.closest('fieldset'); if (f) { const er = f.querySelector('.err'); if (er) er.textContent = ''; } document.getElementById('sErr').textContent = ''; });
+document.getElementById('sName').addEventListener('input', () => document.getElementById('sNameErr').textContent = '');
+sForm.addEventListener('submit', async e => {
+  e.preventDefault();
+  const ans = {}, name = document.getElementById('sName').value.trim();
+  let first = null;
+  if (name.length < 2) { document.getElementById('sNameErr').textContent = ERR.name; first = first || document.getElementById('sName'); }
+  SQ.forEach(q => {
+    const vals = [...sForm.querySelectorAll('input[name="' + q.k + '"]:checked')].map(x => x.value);
+    if (q.type === 'many') ans[q.k] = vals;
+    else if (!vals.length) { document.getElementById('e-' + q.k).textContent = 'اختر إجابة.'; first = first || document.getElementById('f-' + q.k); }
+    else ans[q.k] = q.type === 'scale' ? +vals[0] : vals[0];
+  });
+  if (first) { document.getElementById('sErr').textContent = 'فيه أسئلة ما جاوبتها. شوف المكتوب بالأحمر.'; first.scrollIntoView({behavior: 'smooth', block: 'center'}); return; }
+  if (!HAS_DB) { document.getElementById('sErr').textContent = 'الربط مع قاعدة البيانات ما تم بعد، فما نقدر نحفظ الاستبيان.'; return; }
+  const b = document.getElementById('sSend'); busy(b, true);
+  try {
+    const code = await rpc('pv_submit', {p_name: name, p_answers: ans});
+    const me = await login(code);
+    sForm.hidden = true;
+    const done = document.getElementById('sDone'); done.hidden = false;
+    done.innerHTML = '<div class="codebox"><b>رقم دخولك</b><div class="digits">' + esc(code) + '</div><p>احفظه. تدخل فيه المنصة كل مرة، من أي جهاز.</p></div>'
+      + (me.role ? '<p style="font-size:17px">دورك المقترح من إجاباتك: <b>' + ROLE_T[me.role] + '</b>. وممكن يتغير لما يخلص باقي الفريق، عشان كل دور ياخذه عضو واحد.</p><a class="btn" href="#member-' + ROLE_O[me.role] + '">افتح درسك</a>' : '<p>دورك يتحدد لما يخلص باقي الفريق.</p>');
+    done.scrollIntoView({behavior: 'smooth', block: 'start'});
+    loadTeam();
+  } catch (x) { document.getElementById('sErr').textContent = say(x, 'صار خطأ وما انحفظ الاستبيان. جرّب مرة ثانية.'); }
+  busy(b, false);
+});
+
+/* Leader page */
+let PIN = null;
+const AQ = {q1: 'الساعتين', q6: 'يفضّل', q7: 'يشرح'};
+function ansText(a) {
+  const pick = (k) => { const q = SQ.find(x => x.k === k), o = q.o.find(x => x[0] === a[k]); return o ? o[1] : '-'; };
+  const q2 = SQ[1].o.filter(o => (a.q2 || []).includes(o[0])).map(o => o[1]).join('، ') || 'ولا شيء';
+  return Object.keys(AQ).map(k => AQ[k] + ': ' + pick(k)).join('<br>') + '<br>جرّب: ' + esc(q2) + '<br>Python ' + a.q3 + '/4، الويب ' + a.q4 + '/4، الأرقام ' + a.q5 + '/4<br>الوقت: ' + pick('q8');
+}
+async function loadAdmin() {
+  const d = await rpc('pv_admin', {p_pin: PIN});
+  document.getElementById('admLeader').value = d.leader || '';
+  const rows = d.members || [];
+  document.getElementById('admT').innerHTML = '<tr><th>الاسم</th><th>رقم الدخول</th><th>الدور</th><th>النقاط</th><th>إجاباته</th><th></th></tr>'
+    + (rows.length ? rows.map(m => {
+      const mx = Math.max(1, ...Object.values(m.scores));
+      return '<tr data-code="' + esc(m.code) + '"><td><input class="tf a-name" value="' + esc(m.name) + '" maxlength="40" aria-label="الاسم" style="min-width:130px"></td>'
+        + '<td class="code">' + esc(m.code) + '</td>'
+        + '<td><select class="a-role" aria-label="الدور"><option value="">تلقائي' + (!m.manual && m.role ? ': ' + ROLE_T[m.role] : '') + '</option>' + Object.keys(ROLE_T).map(r => '<option value="' + r + '"' + (m.manual && m.role === r ? ' selected' : '') + '>' + ROLE_T[r] + '</option>').join('') + '</select>'
+        + '<div style="margin-top:6px">' + (m.role ? '<span class="tag">' + (m.manual ? 'اخترته أنت' : 'اختيار المنصة') + '</span>' : '<span class="tag">بدون دور</span>') + '</div></td>'
+        + '<td><div class="bars">' + Object.keys(ROLE_T).map(r => '<div style="--pc:' + LC[ROLE_O[r]] + '"><span>' + ROLE_T[r].split(' ')[0] + '</span><i style="width:' + Math.round(100 * m.scores[r] / mx) + '%"></i><span>' + (+m.scores[r]).toFixed(1) + '</span></div>').join('') + '</div></td>'
+        + '<td class="ansl">' + ansText(m.answers) + '</td>'
+        + '<td><button class="btn sm a-save" type="button">احفظ</button><br><button class="btn sm line a-del" type="button" style="margin-top:6px">احذف</button></td></tr>';
+    }).join('') : '<tr><td colspan="6" class="mute">ما أحد عبّى الاستبيان للحين. أرسل رابط «ابدأ هنا» للفريق.</td></tr>');
+}
+document.getElementById('admF').addEventListener('submit', async e => {
+  e.preventDefault();
+  const p = document.getElementById('admPin').value.trim(), err = document.getElementById('admErr'), b = e.target.querySelector('button');
+  err.textContent = '';
+  if (!/^\d{6}$/.test(p)) { err.textContent = 'رقم القائد 6 أرقام.'; return; }
+  if (!HAS_DB) { err.textContent = 'الربط مع قاعدة البيانات ما تم بعد.'; return; }
+  busy(b, true);
+  try { PIN = p; await loadAdmin(); document.getElementById('admBody').hidden = false; e.target.hidden = true; }
+  catch (x) { PIN = null; err.textContent = say(x, 'صار خطأ. جرّب مرة ثانية.'); }
+  busy(b, false);
+});
+document.getElementById('admPin').addEventListener('input', () => document.getElementById('admErr').textContent = '');
+document.getElementById('admRefresh').onclick = () => loadAdmin().catch(x => document.getElementById('admErr').textContent = say(x, 'صار خطأ.'));
+document.getElementById('admLeaderSave').onclick = async e => {
+  busy(e.target, true);
+  try { await rpc('pv_admin_leader', {p_pin: PIN, p_name: document.getElementById('admLeader').value}); e.target.textContent = 'انحفظ'; setTimeout(() => e.target.textContent = 'احفظ', 1500); loadTeam(); }
+  catch (x) { document.getElementById('admErr').textContent = say(x, 'ما انحفظ.'); }
+  busy(e.target, false);
+};
+document.getElementById('admT').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const tr = b.closest('tr'), code = tr.dataset.code;
+  if (b.classList.contains('a-del') && b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'متأكد؟ اضغط مرة ثانية'; b.classList.add('danger'); return; }
+  busy(b, true);
+  try {
+    if (b.classList.contains('a-save')) await rpc('pv_admin_set', {p_pin: PIN, p_code: code, p_name: tr.querySelector('.a-name').value, p_role: tr.querySelector('.a-role').value || null});
+    else await rpc('pv_admin_delete', {p_pin: PIN, p_code: code});
+    await loadAdmin(); loadTeam();
+  } catch (x) { document.getElementById('admErr').textContent = say(x, 'ما انحفظ التعديل.'); busy(b, false); }
+});
+
+paintMe();
+loadTeam();
+{ const me = store.get('pv-me'); if (me && HAS_DB) rpc('pv_login', {p_code: me.code}).then(d => { if (d) { store.set('pv-me', {code: me.code, name: d.name, role: d.role}); } else store.set('pv-me', null); paintMe(); }).catch(() => {}); }
+}
+</script>
+</body>
+</html>
